@@ -20,8 +20,20 @@ Every jar is named
 <modid>_<minecraft version>_<loader>_<mod version>.jar
 ```
 
-e.g. `basedefense_26.4_fabric_0.1.0.jar` is Base Defense 0.1.0 for Minecraft 26.4 on Fabric. Pick the jar whose
-Minecraft version and loader match yours; if a mod has several versions, take the highest mod version.
+e.g. `basedefense_26.4_fabric_0.1.0.jar` is Base Defense 0.1.0 for Minecraft 26.4 on Fabric. `<loader>` is `fabric`
+or `neoforge`. Pick the jar whose Minecraft version and loader match yours; if a mod has several versions, take the
+highest mod version.
+
+## Fabric or NeoForge?
+
+They are two different mod loaders, and a mod jar only runs on the loader in its name: a `fabric` jar won't load on
+NeoForge or the other way round. Use whichever your other mods (or your server) already use. Starting fresh,
+either works:
+- **Fabric** is lighter and usually updated within days of a Minecraft release. Most Fabric mods also need
+  **Fabric API**.
+- **NeoForge** is the home of most big content mods and modpacks. It needs nothing else installed.
+
+Don't mix them: a Minecraft install or server runs one loader, so all its mods must be for that loader.
 
 ## Installing a Fabric mod
 
@@ -34,8 +46,9 @@ Minecraft version and loader match yours; if a mod has several versions, take th
 
 ### Single player (official Minecraft Launcher)
 1. Run the Minecraft Launcher once with the target Minecraft version, so it is downloaded.
-2. Download the Fabric installer from <https://fabricmc.net/use/installer/>, run it, choose the **Client** tab,
-   pick the Minecraft version and click **Install**. This adds a `fabric-loader-<version>` profile to the launcher.
+2. Download the Fabric installer from <https://fabricmc.net/use/installer/> (on Windows take the `.exe`), run it,
+   choose the **Client** tab, pick the Minecraft version and click **Install**. This adds a
+   `fabric-loader-<version>` profile to the launcher.
 3. Open your mods folder, creating it if it isn't there:
    - Windows: `%APPDATA%\.minecraft\mods` (paste it into the File Explorer address bar)
    - macOS: `~/Library/Application Support/minecraft/mods`
@@ -43,37 +56,87 @@ Minecraft version and loader match yours; if a mod has several versions, take th
 4. Download **Fabric API** for your Minecraft version from <https://modrinth.com/mod/fabric-api> and put the jar in
    `mods`.
 5. Download the mod jar from this repo (open the file on GitHub and click **Download raw file**) and put it in `mods`.
-6. In the launcher, pick the `fabric-loader-...` profile and click **Play**. The mod appears under **Mods** on
-   the title screen if Mod Menu is installed, and its items are in the recipe book.
+6. In the launcher, pick the `fabric-loader-...` profile and click **Play**. The mod's items are in the creative menu
+   and the recipe book; with Mod Menu installed it is also listed under **Mods** on the title screen.
 
 ### Prism Launcher, MultiMC and similar
-Create an instance for the Minecraft version, add Fabric as its loader (Edit instance → Version → Install Loader),
-then drop Fabric API and the mod jar into the instance's **Mods** page.
+Create an instance for the Minecraft version, add Fabric as its loader (Edit instance → Version → Install Loader →
+Fabric), then drop Fabric API and the mod jar into the instance's **Mods** page.
 
 ### Multiplayer server
-1. Install a Fabric server: run the Fabric installer's **Server** tab, or download the server launcher jar from
-   <https://fabricmc.net/use/server/>. Start it once, accept the EULA in `eula.txt`, and start it again.
+1. Install a Fabric server: download the server launcher jar from <https://fabricmc.net/use/server/> (pick the
+   Minecraft and loader versions) into an empty folder and start it with `java -jar <file>.jar nogui`. It stops
+   at once the first time: set `eula=true` in `eula.txt` and start it again.
 2. Put Fabric API and the mod jar into the server's `mods` folder and restart it.
 3. **Every player who joins needs the same mod jar and Fabric API too.** Mods that add blocks or items (Base
    Defense adds the Ward Core) can't be used from an unmodded client; Fabric turns such players away when they
    join, naming the missing mod.
 
-### Updating or removing
+## Installing a NeoForge mod
+
+### What you need
+- **Minecraft: Java Edition** of the version in the file name. NeoForge is built for one exact Minecraft version,
+  so a jar for 26.4.1 needs Minecraft 26.4.1, not 26.4.
+- **NeoForge**: the minimum version is listed in the Minecraft version's folder README. Early in a Minecraft
+  version NeoForge only has builds marked `beta`; those are fine to use.
+- **Java**, to run the NeoForge installer (it is a `.jar`) and for a dedicated server. The version needed is
+  listed in the folder README; [Eclipse Temurin](https://adoptium.net/) is a good free build. The game itself
+  runs on the Java the official launcher brings.
+
+NeoForge mods need no extra library like Fabric API.
+
+### Single player (official Minecraft Launcher)
+1. Run the Minecraft Launcher once with the target Minecraft version, so it is downloaded.
+2. Download the NeoForge installer for your Minecraft version: <https://neoforged.net/> links the latest, and
+   <https://projects.neoforged.net/neoforged/neoforge> lists every build (pick one whose number starts with the
+   Minecraft version, e.g. `26.4.1.x` for 26.4.1, and download its **Installer**).
+3. Run the installer (double-click it, or `java -jar neoforge-<version>-installer.jar`), choose **Install client**
+   and click **OK**. This adds a **NeoForge** profile to the launcher.
+4. Open your mods folder, creating it if it isn't there:
+   - Windows: `%APPDATA%\.minecraft\mods` (paste it into the File Explorer address bar)
+   - macOS: `~/Library/Application Support/minecraft/mods`
+   - Linux: `~/.minecraft/mods`
+5. Download the mod jar from this repo (open the file on GitHub and click **Download raw file**) and put it in `mods`.
+6. In the launcher, pick the **NeoForge** profile and click **Play**. The mod is listed under **Mods** on the title
+   screen, and its items are in the creative menu and the recipe book.
+
+If you also play Fabric, both use the same `mods` folder by default. Give each profile its own **Game directory**
+(launcher → Installations → Edit) so their mods don't mix.
+
+### Prism Launcher, MultiMC and similar
+Create an instance for the Minecraft version, add NeoForge as its loader (Edit instance → Version → Install Loader →
+NeoForge), then drop the mod jar into the instance's **Mods** page.
+
+### Multiplayer server
+1. Put the NeoForge installer in an empty folder and run `java -jar neoforge-<version>-installer.jar --installServer`
+   there (or run it normally and choose **Install server**).
+2. Start the server with `run.bat` (Windows) or `./run.sh` (macOS/Linux); add `nogui` to skip the server window.
+   It stops at once the first time: set `eula=true` in `eula.txt` and start it again. Memory (e.g. `-Xmx4G`) goes in
+   `user_jvm_args.txt`.
+3. Put the mod jar into the server's `mods` folder and restart it.
+4. **Every player who joins needs the same mod jar too**, installed on NeoForge. NeoForge turns away players who
+   are missing a mod the server needs, naming it.
+
+## Updating or removing a mod
 Delete the old jar from `mods` and drop in the new one. Don't keep two versions of the same mod in `mods`.
 Removing a mod that adds blocks deletes those blocks from worlds the next time they load, so back up your world first.
+A world played with a mod on Fabric can't be moved to NeoForge (or back) and keep that mod's saved data:
+pick one loader per world.
 
-### Troubleshooting
+## Troubleshooting
 - **The game crashes or says a mod is incompatible**: the message names what is missing or mismatched. Usually it's
-  a jar for another Minecraft version, a missing Fabric API, or an old Fabric Loader (run the installer again).
-- **The mod doesn't seem to load**: check that you started the `fabric-loader-...` profile and not plain Minecraft,
-  and that the jar is directly in `mods`, not in a subfolder.
-- **Logs** are in `.minecraft/logs/latest.log` (or the server's `logs/latest.log`).
+  a jar for another Minecraft version or the other loader, a missing Fabric API (Fabric), or an old loader (run
+  its installer again with a newer version).
+- **The mod doesn't seem to load**: check that you started the `fabric-loader-...` or **NeoForge** profile and not
+  plain Minecraft, and that the jar is directly in `mods`, not in a subfolder.
+- **Logs** are in `.minecraft/logs/latest.log` (or the server's `logs/latest.log`). On a crash, the report is in
+  `crash-reports/`.
 
 ## Adding a release (for maintainers)
-1. Build the mod's release jar (the mod's `./gradlew build`; it lands in `build/libs/`). Use the plain jar, not the
-   `-sources` one.
+1. Build the mod's release jars with its `./gradlew build`. A mod built for both loaders makes one jar per loader
+   (Base Defense: `fabric/build/libs/` and `neoforge/build/libs/`). Use the plain jars, not the `-sources` ones.
 2. Name it `<modid>_<minecraft version>_<loader>_<mod version>.jar`.
 3. Put it in `Minecraft_<minecraft version>/`, creating the folder for a new Minecraft version with a README like
-   the existing ones listing the loader, library and Java versions.
+   the existing ones listing the loader, library and Java versions for each loader it has jars for.
 4. Keep earlier versions of a mod alongside the new one; update the **Latest** column in the table above.
-5. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)`.
+5. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
