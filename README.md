@@ -7,9 +7,10 @@ Ready-to-install Minecraft mod jars from ScryHat. Each jar is a finished release
 
 | Mod | Minecraft | Loader | Latest | What it does |
 |---|---|---|---|---|
-| Base Defense (`basedefense`) | 26.4 | Fabric | [0.1.0](Minecraft_26.4/basedefense_26.4_fabric_0.1.0.jar) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. [Source](https://github.com/ScryHat/mc-base-defense) |
+| Base Defense (`basedefense`) | 26.4.1 | Fabric, NeoForge | 0.2.0: [Fabric](Minecraft_26.4.1/basedefense_26.4.1_fabric_0.2.0.jar), [NeoForge](Minecraft_26.4.1/basedefense_26.4.1_neoforge_0.2.0.jar) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. [Source](https://github.com/ScryHat/mc-base-defense) |
+| Base Defense (`basedefense`) | 26.4 | Fabric | [0.1.0](Minecraft_26.4/basedefense_26.4_fabric_0.1.0.jar) | Older release, for Minecraft 26.4. |
 
-Every jar for a Minecraft version is in that version's folder, e.g. [`Minecraft_26.4/`](Minecraft_26.4/), which also lists
+Every jar for a Minecraft version is in that version's folder, e.g. [`Minecraft_26.4.1/`](Minecraft_26.4.1/), which also lists
 the exact loader and library versions those jars need.
 
 ## File naming
@@ -20,7 +21,7 @@ Every jar is named
 <modid>_<minecraft version>_<loader>_<mod version>.jar
 ```
 
-e.g. `basedefense_26.4_fabric_0.1.0.jar` is Base Defense 0.1.0 for Minecraft 26.4 on Fabric. `<loader>` is `fabric`
+e.g. `basedefense_26.4.1_neoforge_0.2.0.jar` is Base Defense 0.2.0 for Minecraft 26.4.1 on NeoForge. `<loader>` is `fabric`
 or `neoforge`. Pick the jar whose Minecraft version and loader match yours; if a mod has several versions, take the
 highest mod version.
 
