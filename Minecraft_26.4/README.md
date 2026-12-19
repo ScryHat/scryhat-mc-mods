@@ -14,4 +14,4 @@ See the [installation guide](../README.md#installing-a-fabric-mod).
 ## Mods
 | Mod | Jar | Notes |
 |---|---|---|
-| Base Defense | not released yet | Needed on both the server and every client. |
+| Base Defense 0.1.0 | [basedefense_26.4_fabric_0.1.0.jar](basedefense_26.4_fabric_0.1.0.jar) | Needed on both the server and every client. |

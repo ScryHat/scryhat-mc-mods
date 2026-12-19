@@ -7,7 +7,7 @@ Ready-to-install Minecraft mod jars from ScryHat. Each jar is a finished release
 
 | Mod | Minecraft | Loader | Latest | What it does |
 |---|---|---|---|---|
-| Base Defense (`basedefense`) | 26.4 | Fabric | not released yet | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. [Source](https://github.com/ScryHat/mc-base-defense) |
+| Base Defense (`basedefense`) | 26.4 | Fabric | [0.1.0](Minecraft_26.4/basedefense_26.4_fabric_0.1.0.jar) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. [Source](https://github.com/ScryHat/mc-base-defense) |
 
 Every jar for a Minecraft version is in that version's folder, e.g. [`Minecraft_26.4/`](Minecraft_26.4/), which also lists
 the exact loader and library versions those jars need.
