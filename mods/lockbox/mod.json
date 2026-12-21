@@ -1,0 +1,34 @@
+{
+  "name": "Lockbox",
+  "description": "Map-authored chest locks, skeleton keys and a timed lockpicking game.",
+  "source": "https://github.com/ScryHat/lockbox",
+  "side": "both",
+  "requirements": {
+    "26.2": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.19.3"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.156.0+26.2"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.2.0.41-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    }
+  }
+}

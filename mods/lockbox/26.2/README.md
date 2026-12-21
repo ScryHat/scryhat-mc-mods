@@ -1,0 +1,17 @@
+# Lockbox for Minecraft 26.2
+
+Install one loader's jar on both the server and every client. Back to [Lockbox](../README.md).
+
+## Downloads and requirements
+
+| Mod version | Fabric | NeoForge | Java |
+|---|---|---|---|
+| 0.1.0 | [jar](lockbox_26.2_fabric_0.1.0.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 | [jar](lockbox_26.2_neoforge_0.1.0.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
+
+Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
+
+## Changelog
+
+### 0.1.0 (2026-12-21)
+- Adds map-authored chest locks, tiered padlocks, skeleton keys and a timed lockpicking screen.
+- Includes equipment bonuses, One Last Turn, and datapack settings for difficulty, jams, wear and breaking locked chests.

@@ -1,0 +1,15 @@
+# Lockbox (`lockbox`)
+
+Map-authored chest locks, skeleton keys and a timed lockpicking game.
+
+- **Source code:** <https://github.com/ScryHat/lockbox>
+- **Loaders:** Fabric and NeoForge (use one)
+- **Side:** server and every client
+
+## Downloads
+
+| Minecraft | Mod version | Fabric | NeoForge | Changes |
+|---|---|---|---|---|
+| 26.2 | 0.1.0 | [Fabric](26.2/lockbox_26.2_fabric_0.1.0.jar?raw=1) | [NeoForge](26.2/lockbox_26.2_neoforge_0.1.0.jar?raw=1) | [Changes](26.2/README.md) |
+
+See each version's README for requirements and the [installation guide](../../README.md#fabric-or-neoforge).
