@@ -1,0 +1,16 @@
+# Lockbox for Minecraft 26.4
+
+Install one loader's jar on both the server and every client. Back to [Lockbox](../README.md).
+
+## Downloads and requirements
+
+| Mod version | Fabric | NeoForge | Java |
+|---|---|---|---|
+| 0.2.0 | [jar](lockbox_26.4_fabric_0.2.0.jar?raw=1) · Fabric Loader 0.20.1+, Fabric API 0.169.4+26.4 | [jar](lockbox_26.4_neoforge_0.2.0.jar?raw=1) · NeoForge 26.4.0.34-beta+ | 25+ |
+
+Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
+
+## Changelog
+
+### 0.2.0 (2026-12-21)
+- Targets Minecraft Java Edition 26.4 on Fabric and NeoForge. Use Java 25 and matching 26.4 loader builds.
