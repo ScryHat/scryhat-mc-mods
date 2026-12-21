@@ -1,0 +1,315 @@
+// Mod picker: reads mods.json (written by scripts/build-site.mjs), lets the user choose a loader and Minecraft
+// version, select mods, and download one jar directly or several as a zip built in the browser.
+
+const FFLATE_URL = "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js";
+const REPO = "https://github.com/ScryHat/scryhat-mc-mods";
+const LOADER_NAMES = { fabric: "Fabric", neoforge: "NeoForge" };
+const INSTALL_GUIDES = {
+  fabric: `${REPO}#installing-a-fabric-mod`,
+  neoforge: `${REPO}#installing-a-neoforge-mod`,
+};
+const REQUIREMENT_LINKS = {
+  "Fabric Loader": () => "https://fabricmc.net/use/installer/",
+  "Fabric API": (mc) => `https://modrinth.com/mod/fabric-api/versions?g=${encodeURIComponent(mc)}`,
+  "NeoForge": () => "https://neoforged.net/",
+};
+const SIDES = { both: "Client and server", client: "Client only", server: "Server only" };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function compareVersions(a, b) {
+  const pa = a.split(/[.+-]/), pb = b.split(/[.+-]/);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i], y = pb[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    const nx = Number(x), ny = Number(y);
+    const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+    if (c !== 0) return Math.sign(c);
+  }
+  return 0;
+}
+
+function formatSize(bytes) {
+  return bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+const state = {
+  data: null,
+  loader: "fabric",
+  mc: null,
+  // mod id -> chosen mod version; a mod is selected when it has an entry.
+  selected: new Map(),
+};
+
+// Releases of a mod for the current loader and Minecraft version, newest first.
+function releasesFor(mod) {
+  return mod.releases
+    .filter((r) => r.loader === state.loader && r.mc === state.mc)
+    .sort((a, b) => compareVersions(b.version, a.version));
+}
+
+function mcVersionsFor(loader) {
+  return state.data.mcVersions.filter((mc) => state.data.mods.some((m) => m.releases.some((r) => r.loader === loader && r.mc === mc)));
+}
+
+function selectedReleases() {
+  return state.data.mods
+    .filter((m) => state.selected.has(m.id))
+    .map((m) => ({ mod: m, release: releasesFor(m).find((r) => r.version === state.selected.get(m.id)) }))
+    .filter((x) => x.release);
+}
+
+function syncUrl() {
+  const params = new URLSearchParams({ loader: state.loader, mc: state.mc });
+  history.replaceState(null, "", `?${params}`);
+}
+
+// --- Rendering -------------------------------------------------------------------------------------------
+
+function renderPicker() {
+  $("loaders").innerHTML = state.data.loaders
+    .map((l) => `<input type="radio" name="loader" id="loader-${l}" value="${l}"${l === state.loader ? " checked" : ""}>` +
+                `<label for="loader-${l}">${esc(LOADER_NAMES[l] ?? l)}</label>`)
+    .join("");
+  const versions = mcVersionsFor(state.loader);
+  $("mc").innerHTML = versions.map((v) => `<option${v === state.mc ? " selected" : ""}>${esc(v)}</option>`).join("");
+}
+
+function renderMods() {
+  const available = [], unavailable = [];
+  for (const mod of state.data.mods) (releasesFor(mod).length ? available : unavailable).push(mod);
+
+  // Drop selections that don't exist for this combination; keep a chosen version only if it still exists.
+  for (const [id, version] of state.selected) {
+    const mod = available.find((m) => m.id === id);
+    if (!mod) state.selected.delete(id);
+    else if (!releasesFor(mod).some((r) => r.version === version)) state.selected.set(id, releasesFor(mod)[0].version);
+  }
+
+  $("mods-heading").textContent = `${available.length} mod${available.length === 1 ? "" : "s"} for ${LOADER_NAMES[state.loader]} ${state.mc}`;
+  $("mods").innerHTML = available.map((mod) => {
+    const releases = releasesFor(mod);
+    const chosen = state.selected.get(mod.id) ?? releases[0].version;
+    const release = releases.find((r) => r.version === chosen);
+    const isSelected = state.selected.has(mod.id);
+    // Only offer a version choice when there is one; the tag beside the name always shows the chosen version.
+    const versionControl = releases.length > 1
+      ? `<span>Version <select data-version-for="${esc(mod.id)}" aria-label="${esc(mod.name)} version">` +
+        releases.map((r, i) => `<option value="${esc(r.version)}"${r.version === chosen ? " selected" : ""}>${esc(r.version)}${i === 0 ? " (latest)" : ""}</option>`).join("") +
+        `</select></span>`
+      : "";
+    return `
+      <li class="mod${isSelected ? " selected" : ""}" data-mod="${esc(mod.id)}">
+        <input type="checkbox" id="pick-${esc(mod.id)}"${isSelected ? " checked" : ""}>
+        <div class="mod-title">
+          <label for="pick-${esc(mod.id)}"><strong>${esc(mod.name)}</strong></label>
+          <span class="tag">${esc(release.version)}</span>
+        </div>
+        <p class="mod-desc">${esc(mod.description)}</p>
+        <div class="mod-meta">
+          ${versionControl}
+          <span>${formatSize(release.size)}</span>
+          ${mod.side ? `<span>${esc(SIDES[mod.side] ?? mod.side)}</span>` : ""}
+          <a href="${REPO}/tree/main/${esc(mod.id)}">Details &amp; changelog</a>
+          ${mod.source ? `<a href="${esc(mod.source)}">Source</a>` : ""}
+        </div>
+      </li>`;
+  }).join("");
+
+  const un = $("unavailable");
+  un.hidden = unavailable.length === 0;
+  if (unavailable.length) {
+    un.querySelector("summary").textContent = `${unavailable.length} more not available for ${LOADER_NAMES[state.loader]} ${state.mc}`;
+    un.querySelector("ul").innerHTML = unavailable.map((mod) => {
+      const combos = [...new Set(mod.releases.map((r) => `${LOADER_NAMES[r.loader] ?? r.loader} ${r.mc}`))];
+      return `<li><strong>${esc(mod.name)}</strong>: available for ${esc(combos.join(", "))}</li>`;
+    }).join("");
+  }
+  $("mods-section").hidden = false;
+  renderSelection();
+}
+
+// Requirements of the selected mods (or of every listed mod when none is selected), merged by name with the
+// highest minimum version.
+function renderNeeds() {
+  const picked = selectedReleases();
+  const releases = picked.length ? picked.map((x) => x.release) : state.data.mods.map((m) => releasesFor(m)[0]).filter(Boolean);
+  const needs = new Map();
+  for (const r of releases) {
+    for (const req of r.requires) {
+      const prev = needs.get(req.name);
+      if (!prev || compareVersions(req.min, prev) > 0) needs.set(req.name, req.min);
+    }
+  }
+  $("needs").hidden = needs.size === 0;
+  $("needs-heading").textContent = picked.length ? "You'll also need" : "These mods need";
+  $("needs-list").innerHTML = [...needs].map(([name, min]) => {
+    const link = REQUIREMENT_LINKS[name]?.(state.mc);
+    const label = link ? `<a href="${esc(link)}">${esc(name)}</a>` : esc(name);
+    return `<li>${label} ${esc(min)} or newer</li>`;
+  }).join("");
+  $("install-hint").innerHTML =
+    `New to ${esc(LOADER_NAMES[state.loader])}? Follow the <a href="${INSTALL_GUIDES[state.loader]}">installation guide</a>.`;
+}
+
+function renderSelection() {
+  const picked = selectedReleases();
+  const total = picked.reduce((n, x) => n + x.release.size, 0);
+  const available = state.data.mods.filter((m) => releasesFor(m).length);
+  $("summary").textContent = picked.length
+    ? `${picked.length} mod${picked.length === 1 ? "" : "s"} selected · ${formatSize(total)}`
+    : "No mods selected";
+  const button = $("download");
+  button.disabled = picked.length === 0;
+  button.textContent = picked.length > 1 ? `Download zip` : "Download";
+  $("toggle-all").textContent = picked.length === available.length ? "Select none" : "Select all";
+  $("toggle-all").hidden = available.length === 0;
+  for (const li of document.querySelectorAll(".mod")) {
+    const on = state.selected.has(li.dataset.mod);
+    li.classList.toggle("selected", on);
+    li.querySelector("input[type=checkbox]").checked = on;
+    const tag = li.querySelector(".tag");
+    const mod = state.data.mods.find((m) => m.id === li.dataset.mod);
+    tag.textContent = state.selected.get(mod.id) ?? releasesFor(mod)[0].version;
+  }
+  $("bar").hidden = false;
+  renderNeeds();
+}
+
+// --- Downloading -----------------------------------------------------------------------------------------
+
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+function installText(picked) {
+  const lines = [
+    `ScryHat mods for ${LOADER_NAMES[state.loader]}, Minecraft ${state.mc}`,
+    "",
+    "Put every .jar from this zip in your mods folder:",
+    "  Windows: %APPDATA%\\.minecraft\\mods",
+    "  macOS:   ~/Library/Application Support/minecraft/mods",
+    "  Linux:   ~/.minecraft/mods",
+    "",
+    "Mods:",
+    ...picked.map(({ mod, release }) => `  ${mod.name} ${release.version}  (${release.path.split("/").pop()})`),
+  ];
+  const needs = $("needs-list").innerText.trim();
+  if (needs) lines.push("", "You also need:", ...needs.split("\n").map((l) => `  ${l}`));
+  lines.push("", `Full installation guide: ${INSTALL_GUIDES[state.loader]}`, "");
+  return lines.join("\r\n");
+}
+
+async function download() {
+  const picked = selectedReleases();
+  if (picked.length === 0) return;
+  const button = $("download");
+  const label = button.textContent;
+  button.disabled = true;
+  try {
+    if (picked.length === 1) {
+      const { release } = picked[0];
+      const a = Object.assign(document.createElement("a"), { href: release.path, download: release.path.split("/").pop() });
+      a.click();
+      return;
+    }
+    button.textContent = "Preparing…";
+    const [fflate, ...jars] = await Promise.all([
+      import(FFLATE_URL),
+      ...picked.map(async ({ release }) => {
+        const res = await fetch(release.path);
+        if (!res.ok) throw new Error(`${release.path}: HTTP ${res.status}`);
+        return [release.path.split("/").pop(), new Uint8Array(await res.arrayBuffer())];
+      }),
+    ]);
+    const files = Object.fromEntries(jars);
+    files["INSTALL.txt"] = fflate.strToU8(installText(picked));
+    // Jars are already compressed, so store them as they are.
+    const zipped = fflate.zipSync(files, { level: 0 });
+    saveBlob(new Blob([zipped], { type: "application/zip" }), `scryhat-mods_${state.mc}_${state.loader}.zip`);
+  } catch (e) {
+    console.error(e);
+    alert(`The download failed: ${e.message}`);
+  } finally {
+    button.textContent = label;
+    button.disabled = false;
+  }
+}
+
+// --- Wiring ----------------------------------------------------------------------------------------------
+
+function setLoader(loader) {
+  state.loader = loader;
+  const versions = mcVersionsFor(loader);
+  if (!versions.includes(state.mc)) state.mc = versions[0];
+  renderPicker();
+  renderMods();
+  syncUrl();
+}
+
+function bindEvents() {
+  $("loaders").addEventListener("change", (e) => setLoader(e.target.value));
+  $("mc").addEventListener("change", (e) => { state.mc = e.target.value; renderMods(); syncUrl(); });
+
+  // A click anywhere on a card toggles it. A click on the name's label is skipped here: the browser forwards it
+  // to the checkbox as a click of its own, which lands here.
+  $("mods").addEventListener("click", (e) => {
+    const li = e.target.closest(".mod");
+    if (!li || e.target.closest("a, select, label")) return;
+    const id = li.dataset.mod;
+    if (state.selected.has(id)) state.selected.delete(id);
+    else {
+      const mod = state.data.mods.find((m) => m.id === id);
+      state.selected.set(id, releasesFor(mod)[0].version);
+    }
+    renderSelection();
+  });
+  $("mods").addEventListener("change", (e) => {
+    const id = e.target.dataset.versionFor;
+    if (!id) return;
+    state.selected.set(id, e.target.value);
+    renderSelection();
+  });
+
+  $("toggle-all").addEventListener("click", () => {
+    const available = state.data.mods.filter((m) => releasesFor(m).length);
+    if (state.selected.size === available.length) state.selected.clear();
+    else for (const m of available) if (!state.selected.has(m.id)) state.selected.set(m.id, releasesFor(m)[0].version);
+    renderSelection();
+  });
+
+  $("download").addEventListener("click", download);
+}
+
+async function init() {
+  try {
+    const res = await fetch("mods.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.data = await res.json();
+  } catch (e) {
+    $("status").textContent = `Couldn't load the mod list (${e.message}).`;
+    $("status").classList.add("error");
+    return;
+  }
+  $("status").hidden = true;
+
+  const params = new URLSearchParams(location.search);
+  const loader = params.get("loader");
+  state.loader = state.data.loaders.includes(loader) ? loader : state.data.loaders[0];
+  const versions = mcVersionsFor(state.loader);
+  state.mc = versions.includes(params.get("mc")) ? params.get("mc") : versions[0];
+
+  bindEvents();
+  renderPicker();
+  renderMods();
+  syncUrl();
+}
+
+init();

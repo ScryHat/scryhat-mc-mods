@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScryHat Minecraft Mods</title>
+  <meta name="description" content="Pick your loader and Minecraft version, choose ScryHat mods and download them in one zip.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%235b8c3a'/%3E%3Crect x='3' y='3' width='10' height='5' fill='%238fbf5a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>ScryHat Minecraft Mods</h1>
+      <p class="lede">Choose your loader and Minecraft version, pick the mods you want, and download them in one go.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="picker" aria-label="Your setup">
+      <fieldset class="field">
+        <legend>Loader</legend>
+        <div class="segmented" id="loaders"></div>
+      </fieldset>
+      <div class="field">
+        <label for="mc">Minecraft version</label>
+        <select id="mc"></select>
+      </div>
+    </section>
+
+    <p class="status" id="status" role="status">Loading mods…</p>
+
+    <section aria-labelledby="mods-heading" id="mods-section" hidden>
+      <div class="list-head">
+        <h2 id="mods-heading">Mods</h2>
+        <button type="button" class="link" id="toggle-all">Select all</button>
+      </div>
+      <ul class="mods" id="mods"></ul>
+      <details class="unavailable" id="unavailable" hidden>
+        <summary></summary>
+        <ul></ul>
+      </details>
+    </section>
+
+    <section class="needs" id="needs" aria-labelledby="needs-heading" hidden>
+      <h2 id="needs-heading">You'll also need</h2>
+      <ul id="needs-list"></ul>
+      <p class="hint" id="install-hint"></p>
+    </section>
+  </main>
+
+  <footer class="bar" id="bar" hidden>
+    <div class="wrap bar-inner">
+      <span id="summary">No mods selected</span>
+      <button type="button" class="primary" id="download" disabled>Download</button>
+    </div>
+  </footer>
+
+  <footer class="foot wrap">
+    <a href="https://github.com/ScryHat/scryhat-mc-mods">Source and all releases on GitHub</a>
+  </footer>
+</body>
+</html>

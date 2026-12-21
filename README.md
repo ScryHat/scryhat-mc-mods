@@ -3,6 +3,9 @@
 Ready-to-install Minecraft mod jars from ScryHat. Each jar is a finished release: download it, drop it in your
 `mods` folder, and play.
 
+**Easiest way to download:** <https://scryhat.github.io/scryhat-mc-mods/>. Pick your loader and Minecraft version,
+tick the mods you want and get them in one zip, along with what else they need.
+
 ## Mods
 
 | Mod | What it does | Minecraft | Loaders | Latest |
@@ -18,6 +21,7 @@ library and Java versions they need and the changelog:
 ```
 basedefense/
   README.md                                 the mod: what it does, source repo, downloads
+  mod.json                                  name, description and requirements, for the download site
   26.4.1/
     README.md                               requirements and changelog for 26.4.1 releases
     basedefense_26.4.1_fabric_0.2.0.jar
@@ -155,7 +159,23 @@ pick one loader per world.
    [Base Defense's](basedefense/README.md): what the mod does, its source repo and a downloads table. For a new
    Minecraft version, create the folder with a README listing the loader, library and Java versions for each loader
    it has jars for.
+   Add the same requirements to `<modid>/mod.json` (create it for a new mod, like
+   [Base Defense's](basedefense/mod.json)): under `requirements`, the Minecraft version, then the loader, then a
+   list of `{ "name", "min" }`. The download site merges these when several mods are picked.
 4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
 5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**
    and **Latest** columns in the table above.
 6. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
+
+## The download site
+<https://scryhat.github.io/scryhat-mc-mods/> is built from `site/` (plain HTML, CSS and JavaScript, no build step)
+by the **Deploy site** workflow on every push to `main`. `scripts/build-site.mjs` finds every jar by the naming
+standard, reads each mod's `mod.json`, and writes `mods.json` for the page. It fails the build if a jar's name
+doesn't match its folders or a mod has no `mod.json`. To preview it locally:
+
+```
+node scripts/build-site.mjs
+python -m http.server 8000 --directory _site
+```
+
+then open <http://localhost:8000/>. GitHub Pages must be set to **Source: GitHub Actions** (Settings → Pages).

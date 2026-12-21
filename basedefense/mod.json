@@ -1,0 +1,26 @@
+{
+  "name": "Base Defense",
+  "description": "Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards.",
+  "source": "https://github.com/ScryHat/mc-base-defense",
+  "side": "both",
+  "requirements": {
+    "26.4.1": {
+      "fabric": [
+        { "name": "Fabric Loader", "min": "0.20.1" },
+        { "name": "Fabric API", "min": "0.170.0+26.4.1" },
+        { "name": "Java", "min": "25" }
+      ],
+      "neoforge": [
+        { "name": "NeoForge", "min": "26.4.1.3-beta" },
+        { "name": "Java", "min": "25" }
+      ]
+    },
+    "26.4": {
+      "fabric": [
+        { "name": "Fabric Loader", "min": "0.20.1" },
+        { "name": "Fabric API", "min": "0.169.3+26.4" },
+        { "name": "Java", "min": "25" }
+      ]
+    }
+  }
+}
