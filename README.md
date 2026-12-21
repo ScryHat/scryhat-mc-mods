@@ -5,13 +5,27 @@ Ready-to-install Minecraft mod jars from ScryHat. Each jar is a finished release
 
 ## Mods
 
-| Mod | Minecraft | Loader | Latest | What it does |
+| Mod | What it does | Minecraft | Loaders | Latest |
 |---|---|---|---|---|
-| Base Defense (`basedefense`) | 26.4.1 | Fabric, NeoForge | 0.2.0: [Fabric](Minecraft_26.4.1/basedefense_26.4.1_fabric_0.2.0.jar), [NeoForge](Minecraft_26.4.1/basedefense_26.4.1_neoforge_0.2.0.jar) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. [Source](https://github.com/ScryHat/mc-base-defense) |
-| Base Defense (`basedefense`) | 26.4 | Fabric | [0.1.0](Minecraft_26.4/basedefense_26.4_fabric_0.1.0.jar) | Older release, for Minecraft 26.4. |
+| [Base Defense](basedefense/) (`basedefense`) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. | 26.4.1, 26.4 | Fabric, NeoForge | 0.2.0 |
 
-Every jar for a Minecraft version is in that version's folder, e.g. [`Minecraft_26.4.1/`](Minecraft_26.4.1/), which also lists
-the exact loader and library versions those jars need.
+## Layout
+
+Each mod has its own folder, named after its mod id, with a README covering what the mod does and where its source
+is. Inside, there is one folder per Minecraft version holding that version's jars and a README with the loader,
+library and Java versions they need and the changelog:
+
+```
+basedefense/
+  README.md                                 the mod: what it does, source repo, downloads
+  26.4.1/
+    README.md                               requirements and changelog for 26.4.1 releases
+    basedefense_26.4.1_fabric_0.2.0.jar
+    basedefense_26.4.1_neoforge_0.2.0.jar
+  26.4/
+    README.md
+    basedefense_26.4_fabric_0.1.0.jar
+```
 
 ## File naming
 
@@ -40,10 +54,10 @@ Don't mix them: a Minecraft install or server runs one loader, so all its mods m
 
 ### What you need
 - **Minecraft: Java Edition** of the version in the file name. A jar for 26.4 will not load on any other version.
-- **Fabric Loader**: the minimum version is listed in the Minecraft version's folder README.
+- **Fabric Loader**: the minimum version is listed in the README of the mod's Minecraft version folder.
 - **Fabric API**: the matching build for your Minecraft version. Almost every Fabric mod needs it.
 - **Java**: the official Minecraft Launcher brings its own, so you only need to install Java yourself for a
-  dedicated server or a third-party launcher. The version needed is listed in the folder README.
+  dedicated server or a third-party launcher. The version needed is listed in that same README.
 
 ### Single player (official Minecraft Launcher)
 1. Run the Minecraft Launcher once with the target Minecraft version, so it is downloaded.
@@ -78,10 +92,10 @@ Fabric), then drop Fabric API and the mod jar into the instance's **Mods** page.
 ### What you need
 - **Minecraft: Java Edition** of the version in the file name. NeoForge is built for one exact Minecraft version,
   so a jar for 26.4.1 needs Minecraft 26.4.1, not 26.4.
-- **NeoForge**: the minimum version is listed in the Minecraft version's folder README. Early in a Minecraft
+- **NeoForge**: the minimum version is listed in the README of the mod's Minecraft version folder. Early in a Minecraft
   version NeoForge only has builds marked `beta`; those are fine to use.
 - **Java**, to run the NeoForge installer (it is a `.jar`) and for a dedicated server. The version needed is
-  listed in the folder README; [Eclipse Temurin](https://adoptium.net/) is a good free build. The game itself
+  listed in that same README; [Eclipse Temurin](https://adoptium.net/) is a good free build. The game itself
   runs on the Java the official launcher brings.
 
 NeoForge mods need no extra library like Fabric API.
@@ -136,8 +150,12 @@ pick one loader per world.
 ## Adding a release (for maintainers)
 1. Build the mod's release jars with its `./gradlew build`. A mod built for both loaders makes one jar per loader
    (Base Defense: `fabric/build/libs/` and `neoforge/build/libs/`). Use the plain jars, not the `-sources` ones.
-2. Name it `<modid>_<minecraft version>_<loader>_<mod version>.jar`.
-3. Put it in `Minecraft_<minecraft version>/`, creating the folder for a new Minecraft version with a README like
-   the existing ones listing the loader, library and Java versions for each loader it has jars for.
-4. Keep earlier versions of a mod alongside the new one; update the **Latest** column in the table above.
-5. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
+2. Name each jar `<modid>_<minecraft version>_<loader>_<mod version>.jar`.
+3. Put it in `<modid>/<minecraft version>/`. For a new mod, create `<modid>/README.md` like
+   [Base Defense's](basedefense/README.md): what the mod does, its source repo and a downloads table. For a new
+   Minecraft version, create the folder with a README listing the loader, library and Java versions for each loader
+   it has jars for.
+4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
+5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**
+   and **Latest** columns in the table above.
+6. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
