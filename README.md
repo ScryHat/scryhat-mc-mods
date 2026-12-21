@@ -10,7 +10,7 @@ tick the mods you want and get them in one zip, along with what else they need.
 
 | Mod | What it does | Minecraft | Loaders | Latest |
 |---|---|---|---|---|
-| [Base Defense](mods/basedefense/) (`basedefense`) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. | 26.4.1, 26.4 | Fabric, NeoForge | 0.2.0 |
+| [Base Defense](mods/basedefense/) (`basedefense`) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. | 26.4.1, 26.4, 26.2 | Fabric, NeoForge | 0.2.0 |
 | [Lockbox](mods/lockbox/) (`lockbox`) | Map-authored chest locks, skeleton keys and a timed lockpicking game. | 26.4.1, 26.4, 26.2 | Fabric, NeoForge | 0.2.1 |
 
 ## Layout

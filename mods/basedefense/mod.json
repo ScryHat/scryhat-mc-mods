@@ -6,20 +6,70 @@
   "requirements": {
     "26.4.1": {
       "fabric": [
-        { "name": "Fabric Loader", "min": "0.20.1" },
-        { "name": "Fabric API", "min": "0.170.0+26.4.1" },
-        { "name": "Java", "min": "25" }
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.170.0+26.4.1"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
       ],
       "neoforge": [
-        { "name": "NeoForge", "min": "26.4.1.3-beta" },
-        { "name": "Java", "min": "25" }
+        {
+          "name": "NeoForge",
+          "min": "26.4.1.3-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
       ]
     },
     "26.4": {
       "fabric": [
-        { "name": "Fabric Loader", "min": "0.20.1" },
-        { "name": "Fabric API", "min": "0.169.3+26.4" },
-        { "name": "Java", "min": "25" }
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.169.3+26.4"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
+    "26.2": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.19.3"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.156.0+26.2"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.2.0.41-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
       ]
     }
   }
