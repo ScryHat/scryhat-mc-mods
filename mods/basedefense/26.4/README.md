@@ -17,7 +17,7 @@ Needed on both the server and every client.
 | Fabric API | a 26.4 build, 0.169.3+26.4 or newer |
 | Java | 25 or newer (bundled with the official launcher) |
 
-See the [Fabric installation guide](../../README.md#installing-a-fabric-mod).
+See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 
 ## Changelog
 

@@ -112,7 +112,7 @@ function renderMods() {
           ${versionControl}
           <span>${formatSize(release.size)}</span>
           ${mod.side ? `<span>${esc(SIDES[mod.side] ?? mod.side)}</span>` : ""}
-          <a href="${REPO}/tree/main/${esc(mod.id)}">Details &amp; changelog</a>
+          <a href="${REPO}/tree/main/mods/${esc(mod.id)}">Details &amp; changelog</a>
           ${mod.source ? `<a href="${esc(mod.source)}">Source</a>` : ""}
         </div>
       </li>`;

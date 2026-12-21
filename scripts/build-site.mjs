@@ -1,6 +1,6 @@
 // Builds the GitHub Pages site into _site/: copies site/, copies every mod jar to the same path it has in the
 // repo, and writes mods.json, the manifest the page reads. Jars are found by the naming standard
-// <modid>_<minecraft version>_<loader>_<mod version>.jar inside <modid>/<minecraft version>/; each mod folder
+// <modid>_<minecraft version>_<loader>_<mod version>.jar inside mods/<modid>/<minecraft version>/; each mod folder
 // also needs a mod.json with its display name and description. Any mismatch fails the build.
 //
 // Usage: node scripts/build-site.mjs        (no dependencies; Node 20+)
@@ -11,8 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
+const modsRoot = join(root, "mods");
 const LOADERS = ["fabric", "neoforge"];
-const SKIP = new Set(["site", "scripts", "_site", "node_modules"]);
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -40,23 +40,23 @@ function parseJarName(file) {
 }
 
 const mods = [];
-for (const modid of readdirSync(root).sort()) {
-  const modDir = join(root, modid);
-  if (modid.startsWith(".") || SKIP.has(modid) || !statSync(modDir).isDirectory()) continue;
+for (const modid of readdirSync(modsRoot).sort()) {
+  const modDir = join(modsRoot, modid);
+  if (modid.startsWith(".") || !statSync(modDir).isDirectory()) continue;
 
   const metaPath = join(modDir, "mod.json");
-  if (!existsSync(metaPath)) { fail(`${modid}/: missing mod.json`); continue; }
+  if (!existsSync(metaPath)) { fail(`mods/${modid}/: missing mod.json`); continue; }
   let meta;
   try { meta = JSON.parse(readFileSync(metaPath, "utf8")); }
-  catch (e) { fail(`${modid}/mod.json: ${e.message}`); continue; }
-  for (const key of ["name", "description"]) if (!meta[key]) fail(`${modid}/mod.json: missing "${key}"`);
+  catch (e) { fail(`mods/${modid}/mod.json: ${e.message}`); continue; }
+  for (const key of ["name", "description"]) if (!meta[key]) fail(`mods/${modid}/mod.json: missing "${key}"`);
 
   const releases = [];
   for (const mc of readdirSync(modDir)) {
     const mcDir = join(modDir, mc);
     if (!statSync(mcDir).isDirectory()) continue;
     for (const file of readdirSync(mcDir).filter((f) => f.endsWith(".jar"))) {
-      const where = `${modid}/${mc}/${file}`;
+      const where = `mods/${modid}/${mc}/${file}`;
       const p = parseJarName(file);
       if (!p) { fail(`${where}: name doesn't follow <modid>_<mc>_<loader>_<version>.jar`); continue; }
       if (p.modid !== modid) fail(`${where}: mod id "${p.modid}" doesn't match folder "${modid}"`);
@@ -66,13 +66,13 @@ for (const modid of readdirSync(root).sort()) {
         mc: p.mc,
         loader: p.loader,
         version: p.version,
-        path: `${modid}/${mc}/${file}`,
+        path: `mods/${modid}/${mc}/${file}`,
         size: statSync(join(mcDir, file)).size,
         requires: meta.requirements?.[p.mc]?.[p.loader] ?? [],
       });
     }
   }
-  if (releases.length === 0) { fail(`${modid}/: no jars found`); continue; }
+  if (releases.length === 0) { fail(`mods/${modid}/: no jars found`); continue; }
   releases.sort((a, b) => compareVersions(b.mc, a.mc) || a.loader.localeCompare(b.loader) || compareVersions(b.version, a.version));
 
   mods.push({

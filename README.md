@@ -10,25 +10,26 @@ tick the mods you want and get them in one zip, along with what else they need.
 
 | Mod | What it does | Minecraft | Loaders | Latest |
 |---|---|---|---|---|
-| [Base Defense](basedefense/) (`basedefense`) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. | 26.4.1, 26.4 | Fabric, NeoForge | 0.2.0 |
+| [Base Defense](mods/basedefense/) (`basedefense`) | Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank rewards. | 26.4.1, 26.4 | Fabric, NeoForge | 0.2.0 |
 
 ## Layout
 
-Each mod has its own folder, named after its mod id, with a README covering what the mod does and where its source
-is. Inside, there is one folder per Minecraft version holding that version's jars and a README with the loader,
-library and Java versions they need and the changelog:
+Each mod has its own folder under `mods/`, named after its mod id, with a README covering what the mod does and
+where its source is. Inside, there is one folder per Minecraft version holding that version's jars and a README with
+the loader, library and Java versions they need and the changelog:
 
 ```
-basedefense/
-  README.md                                 the mod: what it does, source repo, downloads
-  mod.json                                  name, description and requirements, for the download site
-  26.4.1/
-    README.md                               requirements and changelog for 26.4.1 releases
-    basedefense_26.4.1_fabric_0.2.0.jar
-    basedefense_26.4.1_neoforge_0.2.0.jar
-  26.4/
-    README.md
-    basedefense_26.4_fabric_0.1.0.jar
+mods/
+  basedefense/
+    README.md                               the mod: what it does, source repo, downloads
+    mod.json                                name, description and requirements, for the download site
+    26.4.1/
+      README.md                             requirements and changelog for 26.4.1 releases
+      basedefense_26.4.1_fabric_0.2.0.jar
+      basedefense_26.4.1_neoforge_0.2.0.jar
+    26.4/
+      README.md
+      basedefense_26.4_fabric_0.1.0.jar
 ```
 
 ## File naming
@@ -155,12 +156,12 @@ pick one loader per world.
 1. Build the mod's release jars with its `./gradlew build`. A mod built for both loaders makes one jar per loader
    (Base Defense: `fabric/build/libs/` and `neoforge/build/libs/`). Use the plain jars, not the `-sources` ones.
 2. Name each jar `<modid>_<minecraft version>_<loader>_<mod version>.jar`.
-3. Put it in `<modid>/<minecraft version>/`. For a new mod, create `<modid>/README.md` like
-   [Base Defense's](basedefense/README.md): what the mod does, its source repo and a downloads table. For a new
+3. Put it in `mods/<modid>/<minecraft version>/`. For a new mod, create `mods/<modid>/README.md` like
+   [Base Defense's](mods/basedefense/README.md): what the mod does, its source repo and a downloads table. For a new
    Minecraft version, create the folder with a README listing the loader, library and Java versions for each loader
    it has jars for.
-   Add the same requirements to `<modid>/mod.json` (create it for a new mod, like
-   [Base Defense's](basedefense/mod.json)): under `requirements`, the Minecraft version, then the loader, then a
+   Add the same requirements to `mods/<modid>/mod.json` (create it for a new mod, like
+   [Base Defense's](mods/basedefense/mod.json)): under `requirements`, the Minecraft version, then the loader, then a
    list of `{ "name", "min" }`. The download site merges these when several mods are picked.
 4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
 5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**

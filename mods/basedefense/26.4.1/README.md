@@ -17,7 +17,7 @@ Needed on both the server and every client.
 | Fabric API | a 26.4.1 build, 0.170.0+26.4.1 or newer |
 | Java | 25 or newer (bundled with the official launcher) |
 
-See the [Fabric installation guide](../../README.md#installing-a-fabric-mod).
+See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 
 ### NeoForge
 | Requirement | Version |
@@ -25,7 +25,7 @@ See the [Fabric installation guide](../../README.md#installing-a-fabric-mod).
 | NeoForge | 26.4.1.3-beta or newer (any 26.4.1.x build) |
 | Java | 25 or newer (bundled with the official launcher; needed separately to run the NeoForge installer) |
 
-See the [NeoForge installation guide](../../README.md#installing-a-neoforge-mod).
+See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
 
