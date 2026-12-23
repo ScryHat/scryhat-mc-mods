@@ -31,7 +31,8 @@ See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-m
 ## Changelog
 
 ### 0.2.0 (2026-12-23)
-Limits on Nether portals. Both are game rules, set per world, and only the server needs them.
+Limits on Nether portals. Both are game rules, set per world. On Fabric, players need the mod too to join a server
+that has it. On NeoForge they can join without it, and these two rules still work.
 
 - `travelrestrictions:nether_portals_anywhere` (default `false`): Nether portals can be lit anywhere. When off, they
   can only be lit in the original frame of a ruined portal, in the Overworld or the Nether: same place and size, with
