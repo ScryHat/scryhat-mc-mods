@@ -1,0 +1,34 @@
+{
+  "name": "Portal Outposts",
+  "description": "Repaired ruined portals lead to a hostile piglin outpost in the Nether.",
+  "source": "https://github.com/ScryHat/portal-outposts",
+  "side": "both",
+  "requirements": {
+    "26.4.1": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.170.0+26.4.1"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.4.1.4-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    }
+  }
+}
