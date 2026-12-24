@@ -176,7 +176,6 @@ function renderSelection() {
     const mod = state.data.mods.find((m) => m.id === li.dataset.mod);
     tag.textContent = state.selected.get(mod.id) ?? releasesFor(mod)[0].version;
   }
-  $("bar").hidden = false;
   renderNeeds();
 }
 

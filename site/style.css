@@ -31,7 +31,10 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); }
+/* The gutter keeps the page from shifting sideways when the list gets long enough to scroll. */
+html { scrollbar-gutter: stable; }
+body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { width: 100%; }
 a { color: var(--accent); }
 h1, h2 { line-height: 1.2; margin: 0; }
 h2 { font-size: 1.05rem; }
@@ -41,7 +44,7 @@ h2 { font-size: 1.05rem; }
 .top h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
 .lede { color: var(--muted); margin: 6px 0 0; }
 
-/* Loader and version */
+/* Loader, version and download */
 .picker {
   display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -50,6 +53,10 @@ h2 { font-size: 1.05rem; }
 .field { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
 .field legend, .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 0; margin-bottom: 6px; }
 .field label { margin-bottom: 0; }
+
+.get { margin-left: auto; display: grid; gap: 6px; justify-items: end; }
+.get button { min-width: 150px; }
+#summary { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }
@@ -112,17 +119,19 @@ button.primary {
 button.primary:hover:not(:disabled) { background: var(--accent-strong); }
 button:disabled { opacity: 0.5; cursor: default; }
 
-/* Sticky download bar */
-.bar {
-  position: sticky; bottom: 0; margin-top: 32px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(8px);
-  border-top: 1px solid var(--border);
-}
-.bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
-#summary { color: var(--muted); }
+/* Footer: at the bottom of the window, or of the page when that is longer */
+main { padding-bottom: 32px; }
+.foot { margin-top: auto; padding: 12px 0; font-size: 0.8rem; color: var(--muted); background: var(--bg); border-top: 1px solid var(--border); }
+.foot a { color: inherit; }
+.foot p { margin: 4px 0 0; font-size: 0.75rem; }
 
-.foot { padding-top: 20px; padding-bottom: 32px; font-size: 0.85rem; }
-.foot a { color: var(--muted); }
+/* With room to spare, the setup card and the footer stay in view while the mods scroll between them. */
+@media (min-width: 641px) and (min-height: 560px) {
+  html { scroll-padding: 120px 0 90px; }
+  .picker { position: sticky; top: 12px; z-index: 1; }
+  .picker::before { content: ""; position: absolute; inset: -13px -1px auto; height: 12px; background: var(--bg); }
+  .foot { position: sticky; bottom: 0; z-index: 1; }
+}
 
 /* Changelog dialog */
 html:has(dialog[open]) { overflow: hidden; }
@@ -148,4 +157,5 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 520px) {
   .top { padding-top: 28px; }
   .picker { padding: 14px; }
+  .get { width: 100%; display: flex; justify-content: space-between; align-items: center; }
 }

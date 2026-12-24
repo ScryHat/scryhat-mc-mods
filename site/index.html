@@ -18,7 +18,7 @@
   </header>
 
   <main class="wrap">
-    <section class="picker" aria-label="Your setup">
+    <section class="picker" aria-label="Your setup and download">
       <fieldset class="field">
         <legend>Loader</legend>
         <div class="segmented" id="loaders"></div>
@@ -26,6 +26,10 @@
       <div class="field">
         <label for="mc">Minecraft version</label>
         <select id="mc"></select>
+      </div>
+      <div class="get">
+        <span id="summary">No mods selected</span>
+        <button type="button" class="primary" id="download" disabled>Download</button>
       </div>
     </section>
 
@@ -50,15 +54,11 @@
     </section>
   </main>
 
-  <footer class="bar" id="bar" hidden>
-    <div class="wrap bar-inner">
-      <span id="summary">No mods selected</span>
-      <button type="button" class="primary" id="download" disabled>Download</button>
+  <footer class="foot">
+    <div class="wrap">
+      <a href="https://github.com/ScryHat/scryhat-mc-mods">Source and all releases on GitHub</a>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Mods are provided “as is”, without warranty of any kind; use them at your own risk.</p>
     </div>
-  </footer>
-
-  <footer class="foot wrap">
-    <a href="https://github.com/ScryHat/scryhat-mc-mods">Source and all releases on GitHub</a>
   </footer>
 
   <dialog class="changelog" id="changelog" aria-labelledby="changelog-title">
