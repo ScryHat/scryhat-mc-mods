@@ -159,10 +159,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .readme-body code { font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); }
 .readme-body pre { margin: 10px 0; padding: 10px 14px; overflow-x: auto; border-radius: 8px; background: var(--accent-soft); }
 .readme-body pre code { padding: 0; background: none; }
+/* A block, so that a table too wide for the dialog scrolls by itself. */
+.readme-body table { display: block; overflow-x: auto; margin: 10px 0; border-collapse: collapse; font-size: 0.9rem; }
+.readme-body :is(th, td) { padding: 6px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.readme-body th { background: var(--accent-soft); }
 .readme footer { padding: 10px 20px; border-top: 1px solid var(--border); font-size: 0.85rem; }
 
 @media (max-width: 520px) {
   .top { padding-top: 28px; }
   .picker { padding: 14px; }
+  /* The text column of a three-column table, which would get very narrow. */
+  .readme-body td:nth-child(3):last-child { min-width: 180px; }
   .get { width: 100%; display: flex; justify-content: space-between; align-items: center; }
 }
