@@ -174,9 +174,10 @@ pick one loader per world.
 ## The download site
 <https://scryhat.github.io/scryhat-mc-mods/> is built from `site/` (plain HTML, CSS and JavaScript, no build step)
 by the **Deploy site** workflow on every push to `main`. `scripts/build-site.mjs` finds every jar by the naming
-standard, reads each mod's `mod.json`, and writes `mods.json` for the page. The **Changelog** link on
-each mod opens the Changelog section of that Minecraft version folder's README. The build fails if a jar's name doesn't
-match its folders, a mod has no `mod.json`, or a version folder's README is missing or has no `## Changelog`. To preview it locally:
+standard, reads each mod's `mod.json`, and writes `mods.json` for the page. The **Details** link on
+each mod opens the mod's README, without its `## Downloads` section, and **Changelog** opens the Changelog section of
+that Minecraft version folder's README. The build fails if a jar's name doesn't match its folders, a mod has no
+`mod.json` or README, or a version folder's README is missing or has no `## Changelog`. To preview it locally:
 
 ```
 node scripts/build-site.mjs
