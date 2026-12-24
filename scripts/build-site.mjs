@@ -1,8 +1,4 @@
-// Builds the GitHub Pages site into _site/: copies site/, copies every mod jar to the same path it has in the
-// repo along with the READMEs of each mod and version folder (the page shows details and changelogs from them), and writes mods.json, the manifest the
-// page reads. Jars are found by the naming standard
-// <modid>_<minecraft version>_<loader>_<mod version>.jar inside mods/<modid>/<minecraft version>/; each mod folder
-// also needs a mod.json with its display name and description. Any mismatch fails the build.
+// Build the Pages catalog, mirroring release files and READMEs at their repository paths.
 //
 // Usage: node scripts/build-site.mjs        (no dependencies; Node 20+)
 
@@ -13,7 +9,6 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
-const modsRoot = join(root, "mods");
 const LOADERS = ["fabric", "neoforge"];
 
 const errors = [];
@@ -33,63 +28,65 @@ export function compareVersions(a, b) {
   return 0;
 }
 
-// Parses from the right so a mod id may itself contain underscores.
-function parseJarName(file) {
-  const parts = file.slice(0, -".jar".length).split("_");
-  if (parts.length < 4) return null;
-  const version = parts.pop(), loader = parts.pop(), mc = parts.pop();
-  return { modid: parts.join("_"), mc, loader, version };
-}
-
-const mods = [];
-for (const modid of readdirSync(modsRoot).sort()) {
-  const modDir = join(modsRoot, modid);
-  if (modid.startsWith(".") || !statSync(modDir).isDirectory()) continue;
-
-  const metaPath = join(modDir, "mod.json");
-  if (!existsSync(metaPath)) { fail(`mods/${modid}/: missing mod.json`); continue; }
+function readProject(type, id) {
+  const folder = `${type}/${id}`;
+  const dir = join(root, folder);
+  const isMod = type === "mods";
+  const extension = isMod ? ".jar" : ".zip";
+  const metadata = isMod ? "mod.json" : "pack.json";
+  const metaPath = join(dir, metadata);
+  if (!existsSync(metaPath)) return fail(`${folder}/: missing ${metadata}`);
   let meta;
   try { meta = JSON.parse(readFileSync(metaPath, "utf8")); }
-  catch (e) { fail(`mods/${modid}/mod.json: ${e.message}`); continue; }
-  for (const key of ["name", "description"]) if (!meta[key]) fail(`mods/${modid}/mod.json: missing "${key}"`);
+  catch (e) { return fail(`${folder}/${metadata}: ${e.message}`); }
+  for (const key of ["name", "description"]) {
+    if (typeof meta?.[key] !== "string" || !meta[key].trim()) return fail(`${folder}/${metadata}: missing "${key}"`);
+  }
 
-  if (!existsSync(join(modDir, "README.md"))) fail(`mods/${modid}/: missing README.md`);
+  if (!existsSync(join(dir, "README.md"))) fail(`${folder}/: missing README.md`);
 
   const releases = [];
-  for (const mc of readdirSync(modDir)) {
-    const mcDir = join(modDir, mc);
-    if (!statSync(mcDir).isDirectory()) continue;
+  for (const mc of readdirSync(dir)) {
+    const mcDir = join(dir, mc);
+    if (mc.startsWith(".") || !statSync(mcDir).isDirectory()) continue;
     const readme = join(mcDir, "README.md");
-    if (!existsSync(readme)) fail(`mods/${modid}/${mc}/: missing README.md`);
-    else if (!/^## Changelog\s*$/m.test(readFileSync(readme, "utf8"))) fail(`mods/${modid}/${mc}/README.md: missing "## Changelog"`);
-    for (const file of readdirSync(mcDir).filter((f) => f.endsWith(".jar"))) {
-      const where = `mods/${modid}/${mc}/${file}`;
-      const p = parseJarName(file);
-      if (!p) { fail(`${where}: name doesn't follow <modid>_<mc>_<loader>_<version>.jar`); continue; }
-      if (p.modid !== modid) fail(`${where}: mod id "${p.modid}" doesn't match folder "${modid}"`);
-      if (p.mc !== mc) fail(`${where}: Minecraft version "${p.mc}" doesn't match folder "${mc}"`);
-      if (!LOADERS.includes(p.loader)) fail(`${where}: unknown loader "${p.loader}"`);
+    if (!existsSync(readme)) fail(`${folder}/${mc}/: missing README.md`);
+    else if (!/^## Changelog\s*$/m.test(readFileSync(readme, "utf8"))) fail(`${folder}/${mc}/README.md: missing "## Changelog"`);
+    for (const file of readdirSync(mcDir).filter((f) => f.endsWith(extension))) {
+      const path = `${folder}/${mc}/${file}`;
+      const prefix = `${id}_${mc}_`;
+      const parts = file.slice(prefix.length, -extension.length).split("_");
+      const version = parts.pop();
+      const loader = isMod ? parts.pop() : null;
+      if (!file.startsWith(prefix) || !version || parts.length || (isMod && !LOADERS.includes(loader))) {
+        fail(`${path}: expected ${prefix}${isMod ? "<fabric|neoforge>_" : ""}<version>${extension}`);
+        continue;
+      }
       releases.push({
-        mc: p.mc,
-        loader: p.loader,
-        version: p.version,
-        path: `mods/${modid}/${mc}/${file}`,
+        mc, loader, version, path,
         size: statSync(join(mcDir, file)).size,
-        requires: meta.requirements?.[p.mc]?.[p.loader] ?? [],
+        requires: isMod ? meta.requirements?.[mc]?.[loader] ?? [] : [],
       });
     }
   }
-  if (releases.length === 0) { fail(`mods/${modid}/: no jars found`); continue; }
-  releases.sort((a, b) => compareVersions(b.mc, a.mc) || a.loader.localeCompare(b.loader) || compareVersions(b.version, a.version));
+  if (!releases.length) fail(`${folder}/: no ${extension} files found`);
+  releases.sort((a, b) => compareVersions(b.mc, a.mc) || a.loader?.localeCompare(b.loader) || compareVersions(b.version, a.version));
 
-  mods.push({
-    id: modid,
+  return {
+    id,
     name: meta.name,
     description: meta.description,
     source: meta.source ?? null,
     side: meta.side ?? null,
     releases,
-  });
+  };
+}
+
+const catalog = {};
+for (const type of ["mods", "datapacks", "resourcepacks"]) {
+  catalog[type] = readdirSync(join(root, type), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .map((entry) => entry.name).sort().map((id) => readProject(type, id));
 }
 
 if (errors.length) {
@@ -108,25 +105,33 @@ for (const asset of ["style.css", "app.js"]) {
   html = html.replace(`"${asset}"`, `"${asset}?v=${hash}"`);
 }
 writeFileSync(join(out, "index.html"), html);
-for (const mod of mods) {
-  const modReadme = join("mods", mod.id, "README.md");
-  mkdirSync(join(out, dirname(modReadme)), { recursive: true });
-  cpSync(join(root, modReadme), join(out, modReadme));
-  for (const r of mod.releases) {
-    mkdirSync(join(out, dirname(r.path)), { recursive: true });
-    cpSync(join(root, r.path), join(out, r.path));
-    const readme = join(dirname(r.path), "README.md");
-    cpSync(join(root, readme), join(out, readme));
+for (const [type, projects] of Object.entries(catalog)) {
+  for (const project of projects) {
+    const projectReadme = join(type, project.id, "README.md");
+    mkdirSync(join(out, dirname(projectReadme)), { recursive: true });
+    cpSync(join(root, projectReadme), join(out, projectReadme));
+    for (const r of project.releases) {
+      mkdirSync(join(out, dirname(r.path)), { recursive: true });
+      cpSync(join(root, r.path), join(out, r.path));
+      if (r.loader === "fabric") {
+        const bundle = join(dirname(r.path), `${project.id}_${r.mc}_both_${r.version}.zip`);
+        if (existsSync(join(root, bundle))) cpSync(join(root, bundle), join(out, bundle));
+      }
+      const readme = join(dirname(r.path), "README.md");
+      cpSync(join(root, readme), join(out, readme));
+    }
   }
 }
+const { mods } = catalog;
 const loaders = LOADERS.filter((l) => mods.some((m) => m.releases.some((r) => r.loader === l)));
 const mcVersions = [...new Set(mods.flatMap((m) => m.releases.map((r) => r.mc)))].sort((a, b) => compareVersions(b, a));
 writeFileSync(
   join(out, "mods.json"),
-  JSON.stringify({ generated: new Date().toISOString(), loaders, mcVersions, mods }, null, 2) + "\n",
+  JSON.stringify({ generated: new Date().toISOString(), loaders, mcVersions, ...catalog }, null, 2) + "\n",
 );
 // GitHub Pages runs Jekyll on uploads unless told not to; nothing here needs it.
 writeFileSync(join(out, ".nojekyll"), "");
 
-const jarCount = mods.reduce((n, m) => n + m.releases.length, 0);
-console.log(`Built _site/: ${mods.length} mod(s), ${jarCount} jar(s), Minecraft ${mcVersions.join(", ")}`);
+for (const [type, projects] of Object.entries(catalog)) {
+  console.log(`${type}: ${projects.length} projects, ${projects.reduce((n, p) => n + p.releases.length, 0)} releases`);
+}

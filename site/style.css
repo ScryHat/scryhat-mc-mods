@@ -51,6 +51,9 @@ h2 { font-size: 1.05rem; }
   box-shadow: var(--shadow); padding: 16px 20px;
 }
 .field { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.field[hidden] { display: none; }
+.picker select { min-width: 0; }
+.picker .segmented label { padding-inline: 10px; }
 .field legend, .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 0; margin-bottom: 6px; }
 .field label { margin-bottom: 0; }
 
@@ -131,7 +134,7 @@ main { padding-bottom: 32px; }
 
 /* With room to spare, the setup card and the footer stay in view while the mods scroll between them. */
 @media (min-width: 641px) and (min-height: 560px) {
-  html { scroll-padding: 120px 0 90px; }
+  html { scroll-padding: 210px 0 90px; }
   .picker { position: sticky; top: 12px; z-index: 1; }
   .picker::before { content: ""; position: absolute; inset: -13px -1px auto; height: 12px; background: var(--bg); }
   .foot { position: sticky; bottom: 0; z-index: 1; }

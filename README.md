@@ -1,10 +1,15 @@
-# ScryHat Minecraft Mods
+# ScryHat Minecraft Downloads
 
-Ready-to-install Minecraft mod jars from ScryHat. Each jar is a finished release: download it, drop it in your
-`mods` folder, and play.
+**[Browse downloads](https://mcmods.scryhat.com/)** for Minecraft: Java Edition. Pick a type and Minecraft
+version, then select one release or download several together. Only mods need a loader.
 
-**Easiest way to download:** <https://scryhat.github.io/scryhat-mc-mods/>. Pick your loader and Minecraft version,
-tick the mods you want and get them in one zip, along with what else they need.
+| Type | Install location | Guide |
+|---|---|---|
+| [Mods](https://mcmods.scryhat.com/?type=mods) | JAR in the instance's `mods/` | [Fabric](#installing-a-fabric-mod) or [NeoForge](#installing-a-neoforge-mod) |
+| [Datapacks](https://mcmods.scryhat.com/?type=datapacks) | ZIP in the world's `datapacks/` | [World and server setup](datapacks/) |
+| [Resource packs](https://mcmods.scryhat.com/?type=resourcepacks) | ZIP in the client's `resourcepacks/` | [Client setup](resourcepacks/) |
+
+Extract a multi-download bundle once. Leave individual pack ZIPs intact.
 
 ## Mods
 
@@ -17,6 +22,7 @@ tick the mods you want and get them in one zip, along with what else they need.
 
 ## Layout
 
+`mods/`, `datapacks/` and `resourcepacks/` each group releases by project ID and then Minecraft version.
 Each mod has its own folder under `mods/`, named after its mod id, with a README covering what the mod does and
 where its source is. Inside, there is one folder per Minecraft version holding that version's jars and a README with
 the loader, library and Java versions they need and the changelog:
@@ -171,13 +177,35 @@ pick one loader per world.
    and **Latest** columns in the table above.
 6. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
 
+An optional `<modid>_<mc>_both_<version>.zip` alongside the matching Fabric and NeoForge JARs
+is mirrored on Pages for direct links. The picker still offers only the appropriate JAR. Install just one loader's JAR.
+
+## Adding a pack release
+
+1. Choose [datapacks/](datapacks/) or [resourcepacks/](resourcepacks/). Create `<id>/README.md`
+   with an overview, source, setup instructions and any companion downloads.
+2. Add `<id>/pack.json` with required `name` and `description`, plus optional `source` and `side`:
+
+   ```json
+   {
+     "name": "Pack name",
+     "description": "What this pack changes.",
+     "source": "https://github.com/OWNER/REPO",
+     "side": "server"
+   }
+   ```
+
+3. Add `<id>/<mc>/<id>_<mc>_<version>.zip` without a loader suffix. Use the same ID and Minecraft
+   version as the folders. Keep previous releases and add dated notes under `## Changelog` in
+   `<id>/<mc>/README.md`. Check the archive layout against the relevant guide above.
+4. Build locally, then push to `main`. The site lists the newest version first within each type.
+
 ## The download site
-<https://scryhat.github.io/scryhat-mc-mods/> is built from `site/` (plain HTML, CSS and JavaScript, no build step)
-by the **Deploy site** workflow on every push to `main`. `scripts/build-site.mjs` finds every jar by the naming
-standard, reads each mod's `mod.json`, and writes `mods.json` for the page. The **Details** link on
-each mod opens the mod's README, without its `## Downloads` section, and **Changelog** opens the Changelog section of
-that Minecraft version folder's README. The build fails if a jar's name doesn't match its folders, a mod has no
-`mod.json` or README, or a version folder's README is missing or has no `## Changelog`. To preview it locally:
+<https://mcmods.scryhat.com/> is built from `site/` by **Deploy site** on every push to `main`.
+`scripts/build-site.mjs` writes `mods.json` with separate `mods`, `datapacks` and `resourcepacks` arrays.
+**Details** shows the project README without `## Downloads`; **Changelog** shows the selected Minecraft
+version's changelog. Missing metadata, READMEs or changelog headings and mismatched release names fail the build.
+To preview it locally:
 
 ```
 node scripts/build-site.mjs
