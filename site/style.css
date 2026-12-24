@@ -56,7 +56,11 @@ h2 { font-size: 1.05rem; }
 
 .get { margin-left: auto; display: grid; gap: 6px; justify-items: end; }
 .get button { min-width: 150px; }
-#summary { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+#summary { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+/* One height for the three controls, so they and the labels above them line up. */
+.picker .segmented, .picker select, .get button { height: 40px; }
+.picker .segmented label { display: flex; align-items: center; padding-block: 0; }
+.picker .segmented { display: flex; }
 
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }

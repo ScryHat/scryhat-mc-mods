@@ -6,6 +6,7 @@
 //
 // Usage: node scripts/build-site.mjs        (no dependencies; Node 20+)
 
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,6 +98,14 @@ if (errors.length) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, "site"), out, { recursive: true });
+// Put a content hash in the stylesheet and script URLs, so a browser never pairs a new page with an old cached file.
+let html = readFileSync(join(out, "index.html"), "utf8");
+for (const asset of ["style.css", "app.js"]) {
+  const hash = createHash("sha256").update(readFileSync(join(out, asset))).digest("hex").slice(0, 10);
+  if (!html.includes(`"${asset}"`)) throw new Error(`site/index.html doesn't reference "${asset}"`);
+  html = html.replace(`"${asset}"`, `"${asset}?v=${hash}"`);
+}
+writeFileSync(join(out, "index.html"), html);
 for (const mod of mods) {
   for (const r of mod.releases) {
     mkdirSync(join(out, dirname(r.path)), { recursive: true });
