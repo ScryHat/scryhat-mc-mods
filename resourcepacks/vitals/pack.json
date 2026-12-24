@@ -1,0 +1,6 @@
+{
+  "name": "Vitals",
+  "description": "Facet HUD layout. Enable the ZIP in Resource Packs with Vitals installed.",
+  "source": "https://github.com/ScryHat/vitals",
+  "side": "client"
+}

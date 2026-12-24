@@ -1,0 +1,6 @@
+{
+  "name": "Vitals",
+  "description": "Default tier tags, entity ranks and effect groups. Put the ZIP in the world datapacks folder.",
+  "source": "https://github.com/ScryHat/vitals",
+  "side": "server"
+}
