@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.4.1**. Back to [Portal 
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.3.1 | [portaloutposts_26.4.1_fabric_0.3.1.jar](portaloutposts_26.4.1_fabric_0.3.1.jar) | [portaloutposts_26.4.1_neoforge_0.3.1.jar](portaloutposts_26.4.1_neoforge_0.3.1.jar) |
 | 0.3.0 | [portaloutposts_26.4.1_fabric_0.3.0.jar](portaloutposts_26.4.1_fabric_0.3.0.jar) | [portaloutposts_26.4.1_neoforge_0.3.0.jar](portaloutposts_26.4.1_neoforge_0.3.0.jar) |
 | 0.2.0 | [portaloutposts_26.4.1_fabric_0.2.0.jar](portaloutposts_26.4.1_fabric_0.2.0.jar) | [portaloutposts_26.4.1_neoforge_0.2.0.jar](portaloutposts_26.4.1_neoforge_0.2.0.jar) |
 | 0.1.0 | [portaloutposts_26.4.1_fabric_0.1.0.jar](portaloutposts_26.4.1_fabric_0.1.0.jar) | [portaloutposts_26.4.1_neoforge_0.1.0.jar](portaloutposts_26.4.1_neoforge_0.1.0.jar) |
@@ -30,6 +31,10 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.3.1 (2026-12-24)
+- Fixed lava getting into new outposts. Lava that was still flowing nearby, as it often is in newly generated parts of
+  the Nether, could find a way around the blocks that hold it back.
 
 ### 0.3.0 (2026-12-24)
 - With [Lockbox](https://github.com/ScryHat/scryhat-mc-mods/tree/main/mods/lockbox) installed, some chests in new
