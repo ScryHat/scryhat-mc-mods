@@ -1,5 +1,6 @@
 // Builds the GitHub Pages site into _site/: copies site/, copies every mod jar to the same path it has in the
-// repo, and writes mods.json, the manifest the page reads. Jars are found by the naming standard
+// repo along with each version folder's README (the page shows its changelog), and writes mods.json, the manifest the
+// page reads. Jars are found by the naming standard
 // <modid>_<minecraft version>_<loader>_<mod version>.jar inside mods/<modid>/<minecraft version>/; each mod folder
 // also needs a mod.json with its display name and description. Any mismatch fails the build.
 //
@@ -55,6 +56,9 @@ for (const modid of readdirSync(modsRoot).sort()) {
   for (const mc of readdirSync(modDir)) {
     const mcDir = join(modDir, mc);
     if (!statSync(mcDir).isDirectory()) continue;
+    const readme = join(mcDir, "README.md");
+    if (!existsSync(readme)) fail(`mods/${modid}/${mc}/: missing README.md`);
+    else if (!/^## Changelog\s*$/m.test(readFileSync(readme, "utf8"))) fail(`mods/${modid}/${mc}/README.md: missing "## Changelog"`);
     for (const file of readdirSync(mcDir).filter((f) => f.endsWith(".jar"))) {
       const where = `mods/${modid}/${mc}/${file}`;
       const p = parseJarName(file);
@@ -97,6 +101,8 @@ for (const mod of mods) {
   for (const r of mod.releases) {
     mkdirSync(join(out, dirname(r.path)), { recursive: true });
     cpSync(join(root, r.path), join(out, r.path));
+    const readme = join(dirname(r.path), "README.md");
+    cpSync(join(root, readme), join(out, readme));
   }
 }
 const loaders = LOADERS.filter((l) => mods.some((m) => m.releases.some((r) => r.loader === l)));

@@ -124,6 +124,27 @@ button:disabled { opacity: 0.5; cursor: default; }
 .foot { padding-top: 20px; padding-bottom: 32px; font-size: 0.85rem; }
 .foot a { color: var(--muted); }
 
+/* Changelog dialog */
+html:has(dialog[open]) { overflow: hidden; }
+.changelog {
+  width: min(680px, calc(100vw - 24px)); max-width: none; max-height: min(80vh, 760px); padding: 0; overflow: hidden;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.changelog::backdrop { background: rgb(0 0 0 / 50%); }
+.changelog-inner { display: flex; flex-direction: column; max-height: inherit; }
+.changelog header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.changelog header form { margin-left: auto; }
+.changelog .close { background: none; border: 0; padding: 0 6px; font-size: 1.5rem; line-height: 1; color: var(--muted); }
+.changelog .close:hover { color: var(--text); }
+.changelog-body { overflow-y: auto; min-height: 0; padding: 16px 20px; overflow-wrap: anywhere; }
+.changelog-body > :first-child { margin-top: 0; }
+.changelog-body h3 { font-size: 1rem; margin: 24px 0 6px; }
+.changelog-body p, .changelog-body ul { margin: 6px 0; }
+.changelog-body ul { padding-left: 20px; }
+.changelog-body li { margin: 4px 0; }
+.changelog-body code { font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); }
+.changelog footer { padding: 10px 20px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+
 @media (max-width: 520px) {
   .top { padding-top: 28px; }
   .picker { padding: 14px; }

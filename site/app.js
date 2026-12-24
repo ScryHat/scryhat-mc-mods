@@ -2,6 +2,7 @@
 // version, select mods, and download one jar directly or several as a zip built in the browser.
 
 const FFLATE_URL = "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js";
+const MARKED_URL = "https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.esm.js";
 const REPO = "https://github.com/ScryHat/scryhat-mc-mods";
 const LOADER_NAMES = { fabric: "Fabric", neoforge: "NeoForge" };
 const INSTALL_GUIDES = {
@@ -113,7 +114,7 @@ function renderMods() {
           <span>${formatSize(release.size)}</span>
           ${mod.side ? `<span>${esc(SIDES[mod.side] ?? mod.side)}</span>` : ""}
           <a href="${REPO}/tree/main/mods/${esc(mod.id)}">Details</a>
-          <a href="${REPO}/blob/main/mods/${esc(mod.id)}/${esc(release.mc)}/README.md#changelog">Changelog</a>
+          <a href="${REPO}/blob/main/mods/${esc(mod.id)}/${esc(release.mc)}/README.md#changelog" data-changelog="${esc(mod.id)}">Changelog</a>
           ${mod.source ? `<a href="${esc(mod.source)}">Source</a>` : ""}
         </div>
       </li>`;
@@ -177,6 +178,50 @@ function renderSelection() {
   }
   $("bar").hidden = false;
   renderNeeds();
+}
+
+// --- Changelog -------------------------------------------------------------------------------------------
+
+// The part of a version folder's README under "## Changelog", up to the next heading of the same level.
+function changelogSection(markdown) {
+  const section = markdown.replace(/\r\n/g, "\n").split(/^## /m).find((s) => /^Changelog\s*\n/.test(s));
+  if (!section) throw new Error("no changelog found");
+  return section.slice(section.indexOf("\n") + 1);
+}
+
+// Counts openings, so a slow response can't replace the changelog of a mod opened after it.
+let changelogRequest = 0;
+
+async function openChangelog(mod, githubUrl) {
+  const request = ++changelogRequest;
+  const mc = state.mc;
+  const body = $("changelog-body");
+  $("changelog-title").textContent = `${mod.name} changelog`;
+  $("changelog-mc").textContent = `Minecraft ${mc}`;
+  $("changelog-github").href = githubUrl;
+  body.innerHTML = `<p class="hint">Loading…</p>`;
+  $("changelog").showModal();
+  let content;
+  try {
+    const [{ marked }, markdown] = await Promise.all([
+      import(MARKED_URL),
+      fetch(`mods/${mod.id}/${mc}/README.md`, { cache: "no-cache" }).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      }),
+    ]);
+    content = document.createElement("template");
+    content.innerHTML = marked.parse(changelogSection(markdown));
+    // Relative links in the README are relative to its place on GitHub.
+    for (const a of content.content.querySelectorAll("a[href]")) a.href = new URL(a.getAttribute("href"), githubUrl).href;
+  } catch (e) {
+    console.error(e);
+    if (request === changelogRequest) body.innerHTML = `<p>Couldn't load the changelog (${esc(e.message)}). You can read it on GitHub instead.</p>`;
+    return;
+  }
+  if (request !== changelogRequest) return;
+  body.replaceChildren(content.content);
+  body.scrollTop = 0;
 }
 
 // --- Downloading -----------------------------------------------------------------------------------------
@@ -278,6 +323,16 @@ function bindEvents() {
     state.selected.set(id, e.target.value);
     renderSelection();
   });
+
+  // A plain click opens the changelog here; ctrl-click and the like still follow the link to GitHub.
+  $("mods").addEventListener("click", (e) => {
+    const link = e.target.closest("[data-changelog]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openChangelog(state.data.mods.find((m) => m.id === link.dataset.changelog), link.href);
+  });
+  // The dialog has no padding of its own, so a click that lands on it directly is on the backdrop.
+  $("changelog").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
   $("toggle-all").addEventListener("click", () => {
     const available = state.data.mods.filter((m) => releasesFor(m).length);
