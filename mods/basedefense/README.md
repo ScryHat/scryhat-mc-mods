@@ -15,7 +15,7 @@ Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank
 | 26.4 | 0.1.0 | [jar](26.4/basedefense_26.4_fabric_0.1.0.jar) | none | [26.4/](26.4/README.md) |
 
 Each Minecraft version's folder lists the loader, Fabric API and Java versions its jars need, and the changelog for
-the releases in it. For how to install, see the [installation guide](../README.md#fabric-or-neoforge).
+the releases in it. For how to install, see the [installation guide](../../README.md#fabric-or-neoforge).
 
 ## What it does
 
