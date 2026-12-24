@@ -15,3 +15,30 @@ Restricts how players can travel.
 
 Each Minecraft version's folder lists the loader, Fabric API and Java versions its jars need, and the changelog for
 the releases in it. For how to install, see the [installation guide](../../README.md#fabric-or-neoforge).
+
+## What it does
+
+Makes getting around the world matter again: no rocket-powered Elytra, and no Nether portals wherever you like.
+Every restriction is a game rule, so each world can choose its own.
+
+### Elytra
+Firework rockets don't boost Elytra flight. Using one while gliding does nothing, and it isn't used up. Riptide
+tridents and wind charges still work, but can be turned off too.
+
+### Nether portals
+- **Only ruined portals can be lit.** Find one in the Overworld or the Nether and repair its original frame: same
+  place, same size, with any crying obsidian replaced. If a complete frame won't light, a message above the hotbar
+  hints at why.
+- **Lighting one is an event.** The first time each ruined portal opens, it does so with (harmless) lightning, soul
+  flames and a burst from the portal.
+- **Exits never move.** The game still creates an exit portal on the other side, and from then on the portal always
+  leads there. If the exit is destroyed, using the portal rebuilds it in the same place; blocks in the way drop as
+  items. Exit portals that go out can be relit where they were.
+
+### Configuring
+Set these when creating a world, or later with `/gamerule`:
+- `travelrestrictions:elytra_rockets` (default `false`): firework rockets boost Elytra.
+- `travelrestrictions:elytra_riptide` (default `true`): riptide tridents work while wearing an Elytra.
+- `travelrestrictions:elytra_wind_charges` (default `true`): wind charges can be thrown while gliding.
+- `travelrestrictions:nether_portals_anywhere` (default `false`): Nether portals can be lit anywhere.
+- `travelrestrictions:nether_exits_move` (default `false`): portal exits can change, as in vanilla.
