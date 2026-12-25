@@ -1,6 +1,6 @@
 {
   "name": "Vitals",
-  "description": "Friendly and hostile health bars, tier frames and effect timers. Install one loader jar on both sides.",
+  "description": "Health bars and effect timers with optional pack-defined Entity Labels and reusable borders. Install matching versions on client and server.",
   "source": "https://github.com/ScryHat/vitals",
   "side": "both",
   "requirements": {

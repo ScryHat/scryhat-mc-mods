@@ -1,6 +1,6 @@
 {
   "name": "Vitals",
-  "description": "Facet HUD layout. Enable the ZIP in Resource Packs with Vitals installed.",
+  "description": "Optional Facet HUD layout, Entity Label text and border styles. Pair with the Vitals datapack.",
   "source": "https://github.com/ScryHat/vitals",
   "side": "client"
 }

@@ -1,8 +1,14 @@
 # Vitals for Minecraft 26.2
 
-Default tier tags, entity ranks and effect groups. Put the ZIP in the world datapacks folder.
+**Latest: 0.2.0.** Install this ZIP in `<world>/datapacks/`, run `/reload`, and enable the matching [resource pack](../../../resourcepacks/vitals/26.2/) on each client. With the default pair, try `/tag @e[type=vindicator,limit=1,sort=nearest] add wr.boss`.
 
 ## Changelog
+
+### 0.2.0
+
+Optional Entity Label rules for individual tags, entity types and type tags, plus effect groups. Pair with the Vitals resource pack.
+
+[vitals_26.2_0.2.0.zip](vitals_26.2_0.2.0.zip?raw=1)
 
 ### 0.1.0
 

@@ -1,6 +1,6 @@
 {
   "name": "Vitals",
-  "description": "Default tier tags, entity ranks and effect groups. Put the ZIP in the world datapacks folder.",
+  "description": "Optional Entity Label rules for individual tags, entity types and type tags, plus effect groups. Pair with the Vitals resource pack.",
   "source": "https://github.com/ScryHat/vitals",
   "side": "server"
 }
