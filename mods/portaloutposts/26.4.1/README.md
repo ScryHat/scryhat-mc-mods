@@ -42,7 +42,7 @@ See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-m
 - Settings for each outpost design in `config/portaloutposts.json`: how many piglins, brutes and chests there are, which
   loot the chests have and how much, and how likely and how hard their locks are.
 - `portaloutposts:ruined_portals_only` (default `true`): game rule. Turn it off to let any portal lit in the Overworld
-  lead to an outpost. It has no effect while Travel Restrictions limits lighting to ruined portals.
+  lead to an outpost. It has no effect while Travel limits lighting to ruined portals.
 
 ### 0.2.0 (2026-12-23)
 Ruined portals now lead to anything from some rubble to a citadel.
@@ -72,4 +72,4 @@ First release: repaired ruined portals lead to a fight.
 - Outposts are only built on natural ground, never over a player's build, a fortress or an earlier outpost.
 - `portaloutposts:outposts` (default `true`): game rule to turn this off.
 - On Fabric, players need the mod too to join a server that has it. On NeoForge only the server needs it.
-- Works on its own or with Travel Restrictions, whose default settings make ruined portals the only way to the Nether.
+- Works on its own or with Travel, whose default settings make ruined portals the only way to the Nether.

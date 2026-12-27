@@ -73,7 +73,7 @@ The mod is controlled with game rules. Changing them needs cheats or operator ri
 Add a value to change a rule, such as `/gamerule portaloutposts:max_level 6`, or leave it out to see the current one.
 
 ### Optional mods
-It goes well with two other mods: [Travel Restrictions](https://github.com/ScryHat/travel-restrictions) makes ruined
+It goes well with two other mods: [Travel](https://github.com/ScryHat/travel) makes ruined
 portals the only ones that can be lit by default, and with
 [Lockbox](https://github.com/ScryHat/scryhat-mc-mods/tree/main/mods/lockbox) some of the chests are locked.
 

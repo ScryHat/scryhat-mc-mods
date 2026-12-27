@@ -1,7 +1,7 @@
 {
-  "name": "Travel Rework",
+  "name": "Travel",
   "description": "Reworks how players travel, with a game rule for each change.",
-  "source": "https://github.com/ScryHat/travel-rework",
+  "source": "https://github.com/ScryHat/travel",
   "side": "both",
   "requirements": {
     "26.4.1": {

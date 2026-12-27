@@ -1,8 +1,8 @@
-# Travel Restrictions (`travelrestrictions`)
+# Travel (`travel`)
 
-Restricts how players can travel.
+Reworks how players travel, with a game rule for each change.
 
-- **Source code:** <https://github.com/ScryHat/travel-restrictions>
+- **Source code:** <https://github.com/ScryHat/travel>
 - **Loaders:** Fabric and NeoForge (one jar per loader)
 - **Side:** needed on both the server and every client
 
@@ -10,8 +10,7 @@ Restricts how players can travel.
 
 | Minecraft | Mod version | Fabric | NeoForge | Changes |
 |---|---|---|---|---|
-| 26.4.1 | 0.2.0 (latest) | [jar](26.4.1/travelrestrictions_26.4.1_fabric_0.2.0.jar) | [jar](26.4.1/travelrestrictions_26.4.1_neoforge_0.2.0.jar) | [26.4.1/](26.4.1/README.md) |
-| 26.4.1 | 0.1.0 | [jar](26.4.1/travelrestrictions_26.4.1_fabric_0.1.0.jar) | [jar](26.4.1/travelrestrictions_26.4.1_neoforge_0.1.0.jar) | [26.4.1/](26.4.1/README.md) |
+| 26.4.1 | 0.2.0 (latest) | [jar](26.4.1/travel_26.4.1_fabric_0.2.0.jar) | [jar](26.4.1/travel_26.4.1_neoforge_0.2.0.jar) | [26.4.1/](26.4.1/README.md) |
 
 Each Minecraft version's folder lists the loader, Fabric API and Java versions its jars need, and the changelog for
 the releases in it. For how to install, see the [installation guide](../../README.md#fabric-or-neoforge).
@@ -37,8 +36,8 @@ tridents and wind charges still work, but can be turned off too.
 
 ### Configuring
 Set these when creating a world, or later with `/gamerule`:
-- `travelrestrictions:elytra_rockets` (default `false`): firework rockets boost Elytra.
-- `travelrestrictions:elytra_riptide` (default `true`): riptide tridents work while wearing an Elytra.
-- `travelrestrictions:elytra_wind_charges` (default `true`): wind charges can be thrown while gliding.
-- `travelrestrictions:nether_portals_anywhere` (default `false`): Nether portals can be lit anywhere.
-- `travelrestrictions:nether_exits_move` (default `false`): portal exits can change, as in vanilla.
+- `travel:elytra_rockets` (default `false`): firework rockets boost Elytra.
+- `travel:elytra_riptide` (default `true`): riptide tridents work while wearing an Elytra.
+- `travel:elytra_wind_charges` (default `true`): wind charges can be thrown while gliding.
+- `travel:nether_portals_anywhere` (default `false`): Nether portals can be lit anywhere.
+- `travel:nether_exits_move` (default `false`): portal exits can change, as in vanilla.
