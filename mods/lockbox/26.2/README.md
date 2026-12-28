@@ -7,10 +7,17 @@ Install one loader's jar on both the server and every client. Back to [Lockbox](
 | Mod version | Fabric | NeoForge | Java |
 |---|---|---|---|
 | 0.1.0 | [jar](lockbox_26.2_fabric_0.1.0.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 | [jar](lockbox_26.2_neoforge_0.1.0.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
+| 0.2.2 | [jar](lockbox_26.2_fabric_0.2.2.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.2.2.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 
 Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.2 (2026-12-28)
+Works on Minecraft 26.2.
+
+- One release for Minecraft Java Edition 26.2 and 26.4. Each jar also runs on that version's patches, so the 26.4 jar covers 26.4.1. No gameplay changes on 26.4.
+- Minecraft 26.2 now has the same version of Lockbox as 26.4.
 
 ### 0.1.0 (2026-12-21)
 - Adds map-authored chest locks, tiered padlocks, skeleton keys and a timed lockpicking screen.
