@@ -12,6 +12,7 @@ Repaired ruined portals lead to a hostile piglin outpost in the Nether.
 |---|---|---|---|---|
 | 26.4 | 0.3.2 (latest) | [jar](26.4/portaloutposts_26.4_fabric_0.3.2.jar) | [jar](26.4/portaloutposts_26.4_neoforge_0.3.2.jar) | [26.4/](26.4/README.md) |
 | 26.2 | 0.3.2 (latest) | [jar](26.2/portaloutposts_26.2_fabric_0.3.2.jar) | [jar](26.2/portaloutposts_26.2_neoforge_0.3.2.jar) | [26.2/](26.2/README.md) |
+| 26.1 | 0.3.2 (latest) | [jar](26.1/portaloutposts_26.1_fabric_0.3.2.jar) | [jar](26.1/portaloutposts_26.1_neoforge_0.3.2.jar) | [26.1/](26.1/README.md) |
 | 26.4.1 | 0.3.1 | [jar](26.4.1/portaloutposts_26.4.1_fabric_0.3.1.jar) | [jar](26.4.1/portaloutposts_26.4.1_neoforge_0.3.1.jar) | [26.4.1/](26.4.1/README.md) |
 | 26.4.1 | 0.3.0 | [jar](26.4.1/portaloutposts_26.4.1_fabric_0.3.0.jar) | [jar](26.4.1/portaloutposts_26.4.1_neoforge_0.3.0.jar) | [26.4.1/](26.4.1/README.md) |
 | 26.4.1 | 0.2.0 | [jar](26.4.1/portaloutposts_26.4.1_fabric_0.2.0.jar) | [jar](26.4.1/portaloutposts_26.4.1_neoforge_0.2.0.jar) | [26.4.1/](26.4.1/README.md) |
