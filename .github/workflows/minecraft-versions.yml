@@ -1,0 +1,29 @@
+name: Check for new Minecraft versions
+
+on:
+  schedule:
+    # Daily at 17:23 UTC, a few hours after Mojang usually releases.
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: minecraft-versions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Open or update an issue for each new release
+        run: node scripts/check-minecraft-versions.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
