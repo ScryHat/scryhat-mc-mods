@@ -8,10 +8,16 @@ Install one loader's jar on both the server and every client. Back to [Lockbox](
 |---|---|---|---|
 | 0.1.0 | [jar](lockbox_26.2_fabric_0.1.0.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 | [jar](lockbox_26.2_neoforge_0.1.0.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 | 0.2.2 | [jar](lockbox_26.2_fabric_0.2.2.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.2.2.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
+| 0.2.3 | [jar](lockbox_26.2_fabric_0.2.3.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.2.3.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 
 Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.3 (2026-12-28)
+Works on Minecraft 26.2.
+
+- Adds Minecraft Java Edition 26.1 and 26.3, so Lockbox now has the same version for 26.1, 26.2, 26.3 and 26.4. The 26.1 jar also runs on 26.1.1 and 26.1.2. No gameplay changes.
 
 ### 0.2.2 (2026-12-28)
 Works on Minecraft 26.2.
