@@ -1,8 +1,16 @@
 # Vitals for Minecraft 26.3
 
-**Latest: 0.2.2.** Works on Minecraft 26.3. Put the ZIP in `resourcepacks/` and enable it on each client. Use the matching [datapack](../../../datapacks/vitals/26.3/) for Entity Labels. Enable [HUD Studio](https://scryhat.github.io/vitals/) exports above the defaults.
+**Latest: 0.3.0.** Works on Minecraft 26.3. Put the ZIP in `resourcepacks/` and enable it on each client. Use the matching [datapack](../../../datapacks/vitals/26.3/) for Entity Labels. Enable [HUD Studio](https://scryhat.github.io/vitals/) exports above the defaults.
 
 ## Changelog
+
+### 0.3.0
+
+Use `/vitals effects` to list groups supplied by your world's datapacks. Choose `always`, `target` or `hidden` per group and player. Focused effects no longer repeat overhead; they stay on the mob if the focus panel is disabled or full. Effects tagged `vitals:show_strength` show a numeric level, including level 1. These settings do not change the player's own HUD.
+
+The default resource pack and HUD Studio now use copper for Veteran and iron for Elite. Gold remains available for specialty labels. Existing 0.2.x layouts and labels still work.
+
+[vitals_26.3_0.3.0.zip](vitals_26.3_0.3.0.zip?raw=1)
 
 ### 0.2.2
 
