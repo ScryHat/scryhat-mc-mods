@@ -56,6 +56,32 @@
         }
       ]
     },
+    "26.3": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.19.3"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.160.0+26.3"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.3.0.76"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
     "26.2": {
       "fabric": [
         {
@@ -81,11 +107,41 @@
           "min": "25"
         }
       ]
+    },
+    "26.1": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.18.4"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.145.1+26.1"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.1.0.19-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
     }
   },
   "worksOn": {
     "26.4": [
       "26.4.1"
+    ],
+    "26.1": [
+      "26.1.1",
+      "26.1.2"
     ]
   }
 }
