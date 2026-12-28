@@ -21,6 +21,7 @@ Extract a multi-download bundle once. Leave individual pack ZIPs intact.
 | [Portal Outposts](mods/portaloutposts/) (`portaloutposts`) | Repaired ruined portals lead to a hostile piglin outpost in the Nether. | 26.4.1, 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.3.2 |
 | [Vitals](mods/vitals/) (`vitals`) | Combat HUD with optional [Entity Label rules](datapacks/vitals/) and [border styles](resourcepacks/vitals/). Customize both in [HUD Studio](https://scryhat.github.io/vitals/). | 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 | Fabric, NeoForge | 0.3.0 |
 | [Damage Types](mods/damagetypes/) (`damagetypes`) | Damage types for other mods to build on: physical, fire, frost, lightning, arcane, spirit and chaos, with resistances. | 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.3.0 |
+| [Armor](mods/scryhatarmor/) (`scryhatarmor`) | Choose how armor works: the formula, what toughness does, and what each armor resists. Works like the base game until you change it. | 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.1.0 |
 
 ## Layout
 

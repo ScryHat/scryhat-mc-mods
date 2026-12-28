@@ -1,0 +1,153 @@
+{
+  "name": "Armor",
+  "description": "Choose how armor works: the formula, what toughness does, and what each armor resists. Works like the base game until you change it.",
+  "source": "https://github.com/ScryHat/armor",
+  "side": "both",
+  "requirements": {
+    "26.4": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.169.4+26.4"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.4.0.34-beta"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
+    "26.3": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.0"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.161.0+26.3"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.3.0.76"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
+    "26.2": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.19.3"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.156.0+26.2"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.2.0.41-beta"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
+    "26.1": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.18.5"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.145.1+26.1"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.1.0.19-beta"
+        },
+        {
+          "name": "Damage Types",
+          "min": "0.3.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    }
+  },
+  "worksOn": {
+    "26.4": [
+      "26.4.1"
+    ],
+    "26.1": [
+      "26.1.1",
+      "26.1.2"
+    ]
+  }
+}
