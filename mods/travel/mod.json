@@ -3,6 +3,33 @@
   "description": "Reworks how players travel, with a game rule for each change.",
   "source": "https://github.com/ScryHat/travel",
   "side": "both",
+  "optional": [
+    {
+      "name": "Icy's Better Horses",
+      "url": "https://modrinth.com/mod/icys-better-horses",
+      "versions": {
+        "26.4.1": [
+          "fabric",
+          "neoforge"
+        ],
+        "26.4": [
+          "fabric",
+          "neoforge"
+        ],
+        "26.3": [
+          "fabric",
+          "neoforge"
+        ],
+        "26.2": [
+          "fabric"
+        ],
+        "26.1.2": [
+          "fabric",
+          "neoforge"
+        ]
+      }
+    }
+  ],
   "requirements": {
     "26.4.1": {
       "fabric": [

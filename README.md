@@ -177,6 +177,9 @@ pick one loader per world.
    list of `{ "name", "min" }`. The download site merges these when several mods are picked.
    If the jars in a version folder also run on other Minecraft versions, list those in `mod.json` so the site offers
    them there too: `"worksOn": { "26.4": ["26.4.1"] }`. It applies to every jar in that folder.
+   If the mod works with another mod but doesn't need it, list that under `optional` in `mod.json`, with the loaders it
+   is available for on each Minecraft version. The site shows it as optional there, and nowhere else:
+   `"optional": [{ "name": "Other Mod", "url": "https://...", "versions": { "26.4": ["fabric", "neoforge"] } }]`.
 4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
 5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**
    and **Latest** columns in the table above.

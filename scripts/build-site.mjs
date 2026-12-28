@@ -54,6 +54,20 @@ function readProject(type, id) {
     }
   }
 
+  // Other mods this one works with but doesn't need, and the loaders to list each for per Minecraft version, e.g.
+  // { "name": "...", "url": "https://...", "versions": { "26.4": ["fabric"] } }.
+  const optional = meta.optional ?? [];
+  if (!Array.isArray(optional)) return fail(`${folder}/${metadata}: optional must be a list`);
+  for (const mod of optional) {
+    if (typeof mod?.name !== "string" || !mod.name.trim() || typeof mod.url !== "string" || !mod.url.startsWith("https://")) {
+      return fail(`${folder}/${metadata}: each optional mod needs a "name" and an https "url"`);
+    }
+    const lists = Object.values(mod.versions ?? {});
+    if (!lists.length || lists.some((l) => !Array.isArray(l) || !l.length || l.some((loader) => !LOADERS.includes(loader)))) {
+      return fail(`${folder}/${metadata}: optional "${mod.name}" needs "versions", with a list of loaders for each`);
+    }
+  }
+
   const releases = [];
   for (const mc of readdirSync(dir)) {
     const mcDir = join(dir, mc);
@@ -89,6 +103,7 @@ function readProject(type, id) {
     description: meta.description,
     source: meta.source ?? null,
     side: meta.side ?? null,
+    optional,
     releases,
   };
 }

@@ -37,6 +37,10 @@ tridents and wind charges still work, but can be turned off too.
   leads there. If the exit is destroyed, using the portal rebuilds it in the same place; blocks in the way drop as
   items. Exit portals that go out can be relit where they were.
 
+### Optional mods
+Travel works with or without [Icy's Better Horses](https://modrinth.com/mod/icys-better-horses). If you use it, install
+it on both the server and every client. It has no NeoForge version for Minecraft 26.2, and on 26.1 it's only listed for 26.1.2.
+
 ### Configuring
 Set these when creating a world, or later with `/gamerule`:
 - `travel:elytra_rockets` (default `false`): firework rockets boost Elytra.
