@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.1** and its patches. Ba
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.2.0 | [damagetypes_26.1_fabric_0.2.0.jar](damagetypes_26.1_fabric_0.2.0.jar) | [damagetypes_26.1_neoforge_0.2.0.jar](damagetypes_26.1_neoforge_0.2.0.jar) |
 | 0.1.0 | [damagetypes_26.1_fabric_0.1.0.jar](damagetypes_26.1_fabric_0.1.0.jar) | [damagetypes_26.1_neoforge_0.1.0.jar](damagetypes_26.1_neoforge_0.1.0.jar) |
 
 Needed on both the server and every client.
@@ -30,6 +31,13 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.0 (2026-12-28)
+- Server owners can set how much any mob resists each type of damage, other mods' mobs included, in
+  `config/damagetypes/mob_resistances.json`. This can also change what Minecraft gives its mobs, such as a Blaze's immunity
+  to fire. Without changes, everything stays as it was.
+- `config/damagetypes/default_mob_resistances.json` lists what each mob resists by default.
+- Fixed: Powder Snow hurt Blazes, Magma Cubes and Striders twice as much as it does without the mod.
 
 ### 0.1.0 (2026-12-28)
 First release. A library for other mods: on its own it changes little: only the Poison effect works differently.
