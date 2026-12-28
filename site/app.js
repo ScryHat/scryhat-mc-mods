@@ -171,8 +171,22 @@ function renderMods() {
   renderSelection();
 }
 
+// Mods that work with the given ones but aren't needed, where they exist for the picked loader and Minecraft
+// version. Merged by name, with the names of the mods each works with.
+function optionalMods(mods) {
+  const optional = new Map();
+  for (const mod of state.type === "mods" ? mods : []) {
+    for (const { name, url, versions } of mod.optional) {
+      if (!versions[state.mc]?.includes(state.loader)) continue;
+      if (!optional.has(name)) optional.set(name, { url, worksWith: [] });
+      optional.get(name).worksWith.push(mod.name);
+    }
+  }
+  return optional;
+}
+
 // Requirements of the selected mods (or of every listed mod when none is selected), merged by name with the
-// highest minimum version.
+// highest minimum version, and the optional mods that go with them.
 function renderNeeds() {
   const picked = selectedReleases();
   const releases = picked.length ? picked.map((x) => x.release) : state.projects.map((m) => releasesFor(m)[0]).filter(Boolean);
@@ -183,6 +197,10 @@ function renderNeeds() {
       if (!prev || compareVersions(req.min, prev) > 0) needs.set(req.name, req.min);
     }
   }
+  const optional = optionalMods(picked.length ? picked.map((x) => x.mod) : state.projects.filter((m) => releasesFor(m).length));
+  $("optional").hidden = optional.size === 0;
+  $("optional-list").innerHTML = [...optional].map(([name, { url, worksWith }]) =>
+    `<li><a href="${esc(url)}" ${NEW_TAB}>${esc(name)}</a> (works with ${esc(worksWith.join(", "))})</li>`).join("");
   const hint = PACK_HINTS[state.type];
   $("needs").hidden = !hint && needs.size === 0;
   $("needs-heading").textContent = hint ? `Installing ${TYPES[state.type]}s` : picked.length ? "You'll also need" : "These mods need";
@@ -324,6 +342,10 @@ function installText(picked) {
   ];
   const needs = $("needs-list").innerText.trim();
   if (needs) lines.push("", "You also need:", ...needs.split("\n").map((l) => `  ${l}`));
+  const optional = [...optionalMods(picked.map((x) => x.mod))];
+  if (optional.length) {
+    lines.push("", "Optional:", ...optional.map(([name, { url, worksWith }]) => `  ${name} (works with ${worksWith.join(", ")}): ${url}`));
+  }
   lines.push("", `Full installation guide: ${state.guide}`, "");
   return lines.join("\r\n");
 }
