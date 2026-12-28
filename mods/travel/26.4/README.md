@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.4** and its patches. Ba
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.2.2 | [travel_26.4_fabric_0.2.2.jar](travel_26.4_fabric_0.2.2.jar) | [travel_26.4_neoforge_0.2.2.jar](travel_26.4_neoforge_0.2.2.jar) |
 | 0.2.1 | [travel_26.4_fabric_0.2.1.jar](travel_26.4_fabric_0.2.1.jar) | [travel_26.4_neoforge_0.2.1.jar](travel_26.4_neoforge_0.2.1.jar) |
 
 Needed on both the server and every client.
@@ -30,6 +31,9 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.2 (2026-12-28)
+Travel is now also released for Minecraft 26.2, with everything it has on 26.4. Nothing changes in the game.
 
 ### 0.2.1 (2026-12-28)
 Works on Minecraft 26.4 as well as 26.4.1, with one jar for both. Nothing changes in the game.
