@@ -1,20 +1,23 @@
 # Base Defense for Minecraft 26.2
 
-Jars in this folder are for **Minecraft: Java Edition 26.2**. Back to [Base Defense](../README.md).
+Jars in this folder are for **Minecraft: Java Edition 26.2** and its patches. Back to [Base Defense](../README.md).
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.2.1 | [basedefense_26.2_fabric_0.2.1.jar](basedefense_26.2_fabric_0.2.1.jar) | [basedefense_26.2_neoforge_0.2.1.jar](basedefense_26.2_neoforge_0.2.1.jar) |
 | 0.2.0 | [basedefense_26.2_fabric_0.2.0.jar](basedefense_26.2_fabric_0.2.0.jar) | [basedefense_26.2_neoforge_0.2.0.jar](basedefense_26.2_neoforge_0.2.0.jar) |
 
 Needed on both the server and every client.
 
 ## Requirements
 
+Works on Minecraft 26.2.
+
 ### Fabric
 | Requirement | Version |
 |---|---|
 | Fabric Loader | 0.19.3 or newer |
-| Fabric API | a 26.2 build, 0.156.0+26.2 or newer |
+| Fabric API | the build for your Minecraft version, 0.156.0+26.2 or newer |
 | Java | 25 or newer (bundled with the official launcher) |
 
 See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
@@ -28,6 +31,9 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.1 (2026-12-28)
+- Fixed mobs under a base getting stuck: in a cave below it, they could restart their attack every tick and never dig.
 
 ### 0.2.0 (2026-12-21)
 - **Minecraft 26.2 backport**, for Fabric and NeoForge.
