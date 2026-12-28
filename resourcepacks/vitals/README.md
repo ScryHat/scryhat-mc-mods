@@ -1,6 +1,6 @@
 # Vitals
 
-The optional [0.2.0 resource pack for Minecraft 26.2](26.2/) supplies the Facet layout, Entity Label text, colors and borders. Enable the ZIP in Resource Packs with [Vitals](../../mods/vitals/) installed. The [server datapack](../../datapacks/vitals/) determines which label each entity receives.
+The optional 0.2.1 resource pack for Minecraft [26.4](26.4/) or [26.2](26.2/) supplies the Facet layout, Entity Label text, colors and borders. Enable the ZIP in Resource Packs with [Vitals](../../mods/vitals/) installed. The [server datapack](../../datapacks/vitals/) determines which label each entity receives.
 
 In HUD Studio select a label, then **+ New border** or **Duplicate**. Choose colors or add a transparent PNG frame, preview **Focus** and **On mob**, then **Save & assign**. Border-only changes need just the resource pack. Export both packs when changing label IDs.
 

@@ -1,0 +1,13 @@
+# Vitals for Minecraft 26.4
+
+**Latest: 0.2.1.** Works on Minecraft 26.4 and 26.4.1. Use the same Vitals version on the server and every client.
+
+Use Java 25 with Fabric Loader 0.20.1+ and Fabric API 0.169.4+26.4 or later for your Minecraft version, or NeoForge 26.4.0.34-beta or later. Extract the `both` ZIP and install only the matching JAR. Leave the optional [datapack](../../../datapacks/vitals/26.4/) and [resource pack](../../../resourcepacks/vitals/26.4/) zipped.
+
+## Changelog
+
+### 0.2.1
+
+First release for Minecraft 26.4, next to the 26.2 one. Each works on every patch of its Minecraft version, so the 26.4 jars also run on 26.4.1. Nothing changes in the game, and 0.2.0 layouts and labels still work.
+
+[vitals_26.4_fabric_0.2.1.jar](vitals_26.4_fabric_0.2.1.jar?raw=1) · [vitals_26.4_neoforge_0.2.1.jar](vitals_26.4_neoforge_0.2.1.jar?raw=1) · [vitals_26.4_both_0.2.1.zip](vitals_26.4_both_0.2.1.zip?raw=1)
