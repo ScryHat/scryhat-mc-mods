@@ -56,6 +56,32 @@
         }
       ]
     },
+    "26.3": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.19.3"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.170.0+26.3"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.3.0.119"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
     "26.2": {
       "fabric": [
         {
