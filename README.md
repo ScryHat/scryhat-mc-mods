@@ -218,3 +218,16 @@ python -m http.server 8000 --directory _site
 ```
 
 then open <http://localhost:8000/>. GitHub Pages must be set to **Source: GitHub Actions** (Settings → Pages).
+
+## New Minecraft versions
+**Check for new Minecraft versions** runs daily and opens an issue here for each new full release; snapshots,
+pre-releases and release candidates are ignored. The issue says whether it is a patch or a new version, whether Fabric
+API and NeoForge have builds for it, and which mods already cover it. Those details refresh daily until the issue
+is closed. To preview the issues without opening any:
+
+```
+node scripts/check-minecraft-versions.mjs --dry-run --since 2026-12-01
+```
+
+GitHub pauses scheduled workflows in a public repository after 60 days without activity. If that happens, turn it back
+on from the Actions tab.
