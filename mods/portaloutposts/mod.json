@@ -30,6 +30,32 @@
         }
       ]
     },
+    "26.4": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.169.4+26.4"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.4.0.34-beta"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    },
     "26.2": {
       "fabric": [
         {
@@ -56,5 +82,10 @@
         }
       ]
     }
+  },
+  "worksOn": {
+    "26.4": [
+      "26.4.1"
+    ]
   }
 }
