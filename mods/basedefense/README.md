@@ -10,8 +10,12 @@ Craft and power a Ward Core to pull waves of mobs at your base; hold out to bank
 
 | Minecraft | Mod version | Fabric | NeoForge | Changes |
 |---|---|---|---|---|
-| 26.4 | 0.2.1 (latest) | [jar](26.4/basedefense_26.4_fabric_0.2.1.jar) | [jar](26.4/basedefense_26.4_neoforge_0.2.1.jar) | [26.4/](26.4/README.md) |
-| 26.2 | 0.2.1 (latest) | [jar](26.2/basedefense_26.2_fabric_0.2.1.jar) | [jar](26.2/basedefense_26.2_neoforge_0.2.1.jar) | [26.2/](26.2/README.md) |
+| 26.4 | 0.2.2 (latest) | [jar](26.4/basedefense_26.4_fabric_0.2.2.jar) | [jar](26.4/basedefense_26.4_neoforge_0.2.2.jar) | [26.4/](26.4/README.md) |
+| 26.3 | 0.2.2 (latest) | [jar](26.3/basedefense_26.3_fabric_0.2.2.jar) | [jar](26.3/basedefense_26.3_neoforge_0.2.2.jar) | [26.3/](26.3/README.md) |
+| 26.2 | 0.2.2 (latest) | [jar](26.2/basedefense_26.2_fabric_0.2.2.jar) | [jar](26.2/basedefense_26.2_neoforge_0.2.2.jar) | [26.2/](26.2/README.md) |
+| 26.1 | 0.2.2 (latest) | [jar](26.1/basedefense_26.1_fabric_0.2.2.jar) | [jar](26.1/basedefense_26.1_neoforge_0.2.2.jar) | [26.1/](26.1/README.md) |
+| 26.4 | 0.2.1 | [jar](26.4/basedefense_26.4_fabric_0.2.1.jar) | [jar](26.4/basedefense_26.4_neoforge_0.2.1.jar) | [26.4/](26.4/README.md) |
+| 26.2 | 0.2.1 | [jar](26.2/basedefense_26.2_fabric_0.2.1.jar) | [jar](26.2/basedefense_26.2_neoforge_0.2.1.jar) | [26.2/](26.2/README.md) |
 | 26.4.1 | 0.2.0 | [jar](26.4.1/basedefense_26.4.1_fabric_0.2.0.jar) | [jar](26.4.1/basedefense_26.4.1_neoforge_0.2.0.jar) | [26.4.1/](26.4.1/README.md) |
 | 26.2 | 0.2.0 | [jar](26.2/basedefense_26.2_fabric_0.2.0.jar) | [jar](26.2/basedefense_26.2_neoforge_0.2.0.jar) | [26.2/](26.2/README.md) |
 | 26.4 | 0.1.0 | [jar](26.4/basedefense_26.4_fabric_0.1.0.jar) | none | [26.4/](26.4/README.md) |

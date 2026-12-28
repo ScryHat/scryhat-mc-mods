@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.4** and its patches. Ba
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.2.2 | [basedefense_26.4_fabric_0.2.2.jar](basedefense_26.4_fabric_0.2.2.jar) | [basedefense_26.4_neoforge_0.2.2.jar](basedefense_26.4_neoforge_0.2.2.jar) |
 | 0.2.1 | [basedefense_26.4_fabric_0.2.1.jar](basedefense_26.4_fabric_0.2.1.jar) | [basedefense_26.4_neoforge_0.2.1.jar](basedefense_26.4_neoforge_0.2.1.jar) |
 | 0.1.0 | [basedefense_26.4_fabric_0.1.0.jar](basedefense_26.4_fabric_0.1.0.jar) | none |
 
@@ -31,6 +32,10 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.2 (2026-12-28)
+- Now for Minecraft 26.1, 26.2, 26.3 and 26.4. One jar per loader covers each version and its patches.
+- Nothing changes in the game from 0.2.1.
 
 ### 0.2.1 (2026-12-28)
 - Works on Minecraft 26.4 as well as 26.4.1, with one jar per loader for both.

@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.2** and its patches. Ba
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.2.2 | [basedefense_26.2_fabric_0.2.2.jar](basedefense_26.2_fabric_0.2.2.jar) | [basedefense_26.2_neoforge_0.2.2.jar](basedefense_26.2_neoforge_0.2.2.jar) |
 | 0.2.1 | [basedefense_26.2_fabric_0.2.1.jar](basedefense_26.2_fabric_0.2.1.jar) | [basedefense_26.2_neoforge_0.2.1.jar](basedefense_26.2_neoforge_0.2.1.jar) |
 | 0.2.0 | [basedefense_26.2_fabric_0.2.0.jar](basedefense_26.2_fabric_0.2.0.jar) | [basedefense_26.2_neoforge_0.2.0.jar](basedefense_26.2_neoforge_0.2.0.jar) |
 
@@ -31,6 +32,10 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.2.2 (2026-12-28)
+- Now for Minecraft 26.1, 26.2, 26.3 and 26.4. One jar per loader covers each version and its patches.
+- Nothing changes in the game from 0.2.1.
 
 ### 0.2.1 (2026-12-28)
 - Fixed mobs under a base getting stuck: in a cave below it, they could restart their attack every tick and never dig.
