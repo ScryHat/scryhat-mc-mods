@@ -61,13 +61,26 @@ function matchesLoader(r) {
 }
 
 function releasesFor(mod) {
+  // The same mod version can be in two folders that both fit; keep the one made for exactly this Minecraft version.
   return mod.releases
-    .filter((r) => matchesLoader(r) && r.mc === state.mc)
-    .sort((a, b) => compareVersions(b.version, a.version));
+    .filter((r) => matchesLoader(r) && r.mcs.includes(state.mc))
+    .sort((a, b) => compareVersions(b.version, a.version) || (b.mc === state.mc) - (a.mc === state.mc))
+    .filter((r, i, all) => r.version !== all[i - 1]?.version);
+}
+
+// The release a mod's card shows: the chosen version, or else the latest.
+function shownRelease(mod) {
+  const releases = releasesFor(mod);
+  return releases.find((r) => r.version === state.selected.get(mod.id)) ?? releases[0];
+}
+
+// The README of the version folder a release is in, which isn't always the picked Minecraft version's.
+function versionReadme(mod, release) {
+  return `${state.type}/${mod.id}/${release.mc}/README.md`;
 }
 
 function mcVersions() {
-  const versions = state.projects.flatMap((m) => m.releases.filter(matchesLoader).map((r) => r.mc));
+  const versions = state.projects.flatMap((m) => m.releases.filter(matchesLoader).flatMap((r) => r.mcs));
   return [...new Set(versions)].sort((a, b) => compareVersions(b, a));
 }
 
@@ -118,13 +131,12 @@ function renderMods() {
     : `No ${noun}s published yet`;
   $("mods").innerHTML = available.map((mod) => {
     const releases = releasesFor(mod);
-    const chosen = state.selected.get(mod.id) ?? releases[0].version;
-    const release = releases.find((r) => r.version === chosen);
+    const release = shownRelease(mod);
     const isSelected = state.selected.has(mod.id);
     // Only offer a version choice when there is one; the tag beside the name always shows the chosen version.
     const versionControl = releases.length > 1
       ? `<span>Version <select data-version-for="${esc(mod.id)}" aria-label="${esc(mod.name)} version">` +
-        releases.map((r, i) => `<option value="${esc(r.version)}"${r.version === chosen ? " selected" : ""}>${esc(r.version)}${i === 0 ? " (latest)" : ""}</option>`).join("") +
+        releases.map((r, i) => `<option value="${esc(r.version)}"${r.version === release.version ? " selected" : ""}>${esc(r.version)}${i === 0 ? " (latest)" : ""}</option>`).join("") +
         `</select></span>`
       : "";
     return `
@@ -140,7 +152,7 @@ function renderMods() {
           <span class="size">${formatSize(release.size)}</span>
           ${mod.side ? `<span>${esc(SIDES[mod.side] ?? mod.side)}</span>` : ""}
           <a href="${REPO}/blob/main/${state.type}/${esc(mod.id)}/README.md" data-dialog="details" ${NEW_TAB}>Details</a>
-          <a href="${REPO}/blob/main/${state.type}/${esc(mod.id)}/${esc(release.mc)}/README.md#changelog" data-dialog="changelog" ${NEW_TAB}>Changelog</a>
+          <a href="${REPO}/blob/main/${esc(versionReadme(mod, release))}#changelog" data-dialog="changelog" ${NEW_TAB}>Changelog</a>
           ${mod.source ? `<a href="${esc(mod.source)}" ${NEW_TAB}>Source</a>` : ""}
         </div>
       </li>`;
@@ -151,7 +163,7 @@ function renderMods() {
   if (unavailable.length) {
     un.querySelector("summary").textContent = `${unavailable.length} more not available for ${target}`;
     un.querySelector("ul").innerHTML = unavailable.map((mod) => {
-      const combos = [...new Set(mod.releases.map((r) => r.loader ? `${LOADER_NAMES[r.loader]} ${r.mc}` : r.mc))];
+      const combos = [...new Set(mod.releases.flatMap((r) => r.mcs.map((mc) => r.loader ? `${LOADER_NAMES[r.loader]} ${mc}` : mc)))];
       return `<li><strong>${esc(mod.name)}</strong>: available for ${esc(combos.join(", "))}</li>`;
     }).join("");
   }
@@ -201,10 +213,10 @@ function renderSelection() {
     li.querySelector("input[type=checkbox]").checked = on;
     const tag = li.querySelector(".tag");
     const mod = state.projects.find((m) => m.id === li.dataset.mod);
-    const releases = releasesFor(mod);
-    const release = releases.find((r) => r.version === state.selected.get(mod.id)) ?? releases[0];
+    const release = shownRelease(mod);
     tag.textContent = release.version;
     li.querySelector(".size").textContent = formatSize(release.size);
+    li.querySelector("[data-dialog=changelog]").href = `${REPO}/blob/main/${versionReadme(mod, release)}#changelog`;
     const select = li.querySelector("select");
     if (select) select.value = release.version;
   }
@@ -271,10 +283,11 @@ function openDetails(mod, githubUrl) {
 }
 
 function openChangelog(mod, githubUrl) {
+  const release = shownRelease(mod);
   openReadme({
     title: `${mod.name} changelog`,
-    tag: `Minecraft ${state.mc}`,
-    path: `${state.type}/${mod.id}/${state.mc}/README.md`,
+    tag: `Minecraft ${release.mc}`,
+    path: versionReadme(mod, release),
     extract: changelogSection,
     githubUrl,
   });

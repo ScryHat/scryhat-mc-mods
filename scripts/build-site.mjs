@@ -45,6 +45,15 @@ function readProject(type, id) {
 
   if (!existsSync(join(dir, "README.md"))) fail(`${folder}/: missing README.md`);
 
+  // Version folder -> other Minecraft versions its releases run on, e.g. { "26.4": ["26.4.1"] }.
+  const worksOn = meta.worksOn ?? {};
+  for (const [mc, others] of Object.entries(worksOn)) {
+    if (!existsSync(join(dir, mc))) fail(`${folder}/${metadata}: worksOn names "${mc}", which has no folder`);
+    if (!Array.isArray(others) || others.some((v) => typeof v !== "string" || !/^\d+(\.\d+)+$/.test(v))) {
+      return fail(`${folder}/${metadata}: worksOn "${mc}" must be a list of Minecraft versions`);
+    }
+  }
+
   const releases = [];
   for (const mc of readdirSync(dir)) {
     const mcDir = join(dir, mc);
@@ -64,6 +73,8 @@ function readProject(type, id) {
       }
       releases.push({
         mc, loader, version, path,
+        // Every Minecraft version to offer it for; mc is the folder it is in.
+        mcs: [...new Set([mc, ...(worksOn[mc] ?? [])])],
         size: statSync(join(mcDir, file)).size,
         requires: isMod ? meta.requirements?.[mc]?.[loader] ?? [] : [],
       });
@@ -124,7 +135,7 @@ for (const [type, projects] of Object.entries(catalog)) {
 }
 const { mods } = catalog;
 const loaders = LOADERS.filter((l) => mods.some((m) => m.releases.some((r) => r.loader === l)));
-const mcVersions = [...new Set(mods.flatMap((m) => m.releases.map((r) => r.mc)))].sort((a, b) => compareVersions(b, a));
+const mcVersions = [...new Set(mods.flatMap((m) => m.releases.flatMap((r) => r.mcs)))].sort((a, b) => compareVersions(b, a));
 writeFileSync(
   join(out, "mods.json"),
   JSON.stringify({ generated: new Date().toISOString(), loaders, mcVersions, ...catalog }, null, 2) + "\n",

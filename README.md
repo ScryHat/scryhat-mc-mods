@@ -52,7 +52,8 @@ Every jar is named
 
 e.g. `basedefense_26.4.1_neoforge_0.2.0.jar` is Base Defense 0.2.0 for Minecraft 26.4.1 on NeoForge. `<loader>` is `fabric`
 or `neoforge`. Pick the jar whose Minecraft version and loader match yours; if a mod has several versions, take the
-highest mod version.
+highest mod version. Some jars also run on later patches of their Minecraft version (a 26.4 jar on 26.4.1): the README
+beside the jar says so, and the [download site](https://mcmods.scryhat.com/) offers them for those versions too.
 
 ## Fabric or NeoForge?
 
@@ -68,7 +69,8 @@ Don't mix them: a Minecraft install or server runs one loader, so all its mods m
 ## Installing a Fabric mod
 
 ### What you need
-- **Minecraft: Java Edition** of the version in the file name. A jar for 26.4 will not load on any other version.
+- **Minecraft: Java Edition** of the version in the file name. Other versions only work
+  if the README beside the jar lists them.
 - **Fabric Loader**: the minimum version is listed in the README of the mod's Minecraft version folder.
 - **Fabric API**: the matching build for your Minecraft version. Almost every Fabric mod needs it.
 - **Java**: the official Minecraft Launcher brings its own, so you only need to install Java yourself for a
@@ -105,8 +107,8 @@ Fabric), then drop Fabric API and the mod jar into the instance's **Mods** page.
 ## Installing a NeoForge mod
 
 ### What you need
-- **Minecraft: Java Edition** of the version in the file name. NeoForge is built for one exact Minecraft version,
-  so a jar for 26.4.1 needs Minecraft 26.4.1, not 26.4.
+- **Minecraft: Java Edition** of the version in the file name. Other versions only work
+  if the README beside the jar lists them. NeoForge itself is built for one exact Minecraft version.
 - **NeoForge**: the minimum version is listed in the README of the mod's Minecraft version folder. Early in a Minecraft
   version NeoForge only has builds marked `beta`; those are fine to use.
 - **Java**, to run the NeoForge installer (it is a `.jar`) and for a dedicated server. The version needed is
@@ -173,6 +175,8 @@ pick one loader per world.
    Add the same requirements to `mods/<modid>/mod.json` (create it for a new mod, like
    [Base Defense's](mods/basedefense/mod.json)): under `requirements`, the Minecraft version, then the loader, then a
    list of `{ "name", "min" }`. The download site merges these when several mods are picked.
+   If the jars in a version folder also run on other Minecraft versions, list those in `mod.json` so the site offers
+   them there too: `"worksOn": { "26.4": ["26.4.1"] }`. It applies to every jar in that folder.
 4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
 5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**
    and **Latest** columns in the table above.
