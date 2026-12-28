@@ -19,7 +19,7 @@ Extract a multi-download bundle once. Leave individual pack ZIPs intact.
 | [Lockbox](mods/lockbox/) (`lockbox`) | Map-authored chest locks, skeleton keys and a timed lockpicking game. | 26.4.1, 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.2.3 |
 | [Travel](mods/travel/) (`travel`) | Reworks how players travel, with a game rule for each change. | 26.4.1, 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.2.3 |
 | [Portal Outposts](mods/portaloutposts/) (`portaloutposts`) | Repaired ruined portals lead to a hostile piglin outpost in the Nether. | 26.4.1, 26.4, 26.2 | Fabric, NeoForge | 0.3.2 |
-| [Vitals](mods/vitals/) (`vitals`) | Combat HUD with optional [Entity Label rules](datapacks/vitals/) and [border styles](resourcepacks/vitals/). Customize both in [HUD Studio](https://scryhat.github.io/vitals/). | 26.4.1, 26.4, 26.2 | Fabric, NeoForge | 0.2.1 |
+| [Vitals](mods/vitals/) (`vitals`) | Combat HUD with optional [Entity Label rules](datapacks/vitals/) and [border styles](resourcepacks/vitals/). Customize both in [HUD Studio](https://scryhat.github.io/vitals/). | 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 | Fabric, NeoForge | 0.2.2 |
 
 ## Layout
 
