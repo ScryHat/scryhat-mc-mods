@@ -1,0 +1,50 @@
+# Damage Types for Minecraft 26.2
+
+Jars in this folder are for **Minecraft: Java Edition 26.2** and its patches. Back to [Damage Types](../README.md).
+
+| Mod version | Fabric | NeoForge |
+|---|---|---|
+| 0.1.0 | [damagetypes_26.2_fabric_0.1.0.jar](damagetypes_26.2_fabric_0.1.0.jar) | [damagetypes_26.2_neoforge_0.1.0.jar](damagetypes_26.2_neoforge_0.1.0.jar) |
+
+Needed on both the server and every client.
+
+## Requirements
+
+Works on Minecraft 26.2.
+
+### Fabric
+| Requirement | Version |
+|---|---|
+| Fabric Loader | 0.19.3 or newer |
+| Fabric API | the build for your Minecraft version, 0.156.0+26.2 or newer |
+| Java | 25 or newer (bundled with the official launcher) |
+
+See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
+
+### NeoForge
+| Requirement | Version |
+|---|---|
+| NeoForge | 26.2.0.41-beta or newer (any 26.2.x build) |
+| Java | 25 or newer (bundled with the official launcher; needed separately to run the NeoForge installer) |
+
+See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
+
+## Changelog
+
+### 0.1.0 (2026-12-28)
+First release. A library for other mods: on its own it changes little: only the Poison effect works differently.
+
+- Seven kinds of damage: physical, fire, frost, lightning, arcane, spirit and chaos. All of Minecraft's damage is sorted
+  into them, except damage that nothing should resist, such as drowning and the void.
+- A resistance attribute for each kind except chaos, which nothing resists, on every mob and player, such as `damagetypes:frost_resistance`.
+- Tags to make a whole species weak, resistant or immune to a kind, such as `damagetypes:weak_to/frost`.
+- The Poison effect deals chaos damage, and poisoning something again keeps the highest level and longest time. Attributes
+  can shorten poison, slow it or block it.
+- Hits close together count: this mod's damage isn't swallowed by the half second after another hit, such as a sword's.
+- Frost chills: each hit fills a meter by the share of health it took, which slows movement and attacks and drains quickly. A full
+  meter freezes the target for 3 seconds, held by icicles. Blazes, Magma Cubes and Striders take double frost damage.
+- Lightning deals 50% to 150% of its damage, shocks so that the next hit deals 25% more, and can jump to enemies nearby. A
+  game rule lets it jump to anything.
+- Spirit damage heals the attacker, and can't take more than they can heal from.
+- Attributes change how all of this works for each attacker.
+- Burns of any strength. A target has one, and each new one keeps the highest damage and the longest time of the two.
