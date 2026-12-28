@@ -4,6 +4,7 @@ Jars in this folder are for **Minecraft: Java Edition 26.4** and its patches. Ba
 
 | Mod version | Fabric | NeoForge |
 |---|---|---|
+| 0.3.0 | [damagetypes_26.4_fabric_0.3.0.jar](damagetypes_26.4_fabric_0.3.0.jar) | [damagetypes_26.4_neoforge_0.3.0.jar](damagetypes_26.4_neoforge_0.3.0.jar) |
 | 0.2.0 | [damagetypes_26.4_fabric_0.2.0.jar](damagetypes_26.4_fabric_0.2.0.jar) | [damagetypes_26.4_neoforge_0.2.0.jar](damagetypes_26.4_neoforge_0.2.0.jar) |
 | 0.1.0 | [damagetypes_26.4_fabric_0.1.0.jar](damagetypes_26.4_fabric_0.1.0.jar) | [damagetypes_26.4_neoforge_0.1.0.jar](damagetypes_26.4_neoforge_0.1.0.jar) |
 
@@ -31,6 +32,13 @@ See the [Fabric installation guide](../../../README.md#installing-a-fabric-mod).
 See the [NeoForge installation guide](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.3.0 (2026-12-28)
+- Poison can stack: the new game rule `damagetypes:max_poison_doses` sets how many poisonings hurt at once, each with its own
+  speed and time.
+- It is 1 by default, which works as in the base game. Before, a short Poison II made a long Poison I just as strong for all of
+  its time. Now Poison I continues when Poison II runs out.
+- Areas from other mods can use `Poison.keepPoisoned`, which never stacks. Lingering potions don't either.
 
 ### 0.2.0 (2026-12-28)
 - Server owners can set how much any mob resists each type of damage, other mods' mobs included, in
