@@ -2,5 +2,10 @@
   "name": "Vitals",
   "description": "Optional Facet HUD layout, Entity Label text and border styles. Pair with the Vitals datapack.",
   "source": "https://github.com/ScryHat/vitals",
-  "side": "client"
+  "side": "client",
+  "worksOn": {
+    "26.4": [
+      "26.4.1"
+    ]
+  }
 }
