@@ -1,0 +1,34 @@
+{
+  "name": "Treasure",
+  "description": "Add opt-in treasure pools with player-specific Luck and Magic Find bonuses.",
+  "source": "https://github.com/ScryHat/treasure",
+  "side": "both",
+  "requirements": {
+    "26.2": {
+      "fabric": [
+        {
+          "name": "Fabric Loader",
+          "min": "0.20.1"
+        },
+        {
+          "name": "Fabric API",
+          "min": "0.156.0"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ],
+      "neoforge": [
+        {
+          "name": "NeoForge",
+          "min": "26.2.0.95"
+        },
+        {
+          "name": "Java",
+          "min": "25"
+        }
+      ]
+    }
+  }
+}
