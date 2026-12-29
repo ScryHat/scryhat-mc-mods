@@ -9,10 +9,19 @@ Install one loader's jar on both the server and every client. Back to [Lockbox](
 | 0.1.0 | [jar](lockbox_26.2_fabric_0.1.0.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 | [jar](lockbox_26.2_neoforge_0.1.0.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 | 0.2.2 | [jar](lockbox_26.2_fabric_0.2.2.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.2.2.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 | 0.2.3 | [jar](lockbox_26.2_fabric_0.2.3.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.2.3.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
+| 0.3.0 | [jar](lockbox_26.2_fabric_0.3.0.jar?raw=1) · Fabric Loader 0.19.3+, Fabric API 0.156.0+26.2 or newer for your Minecraft version | [jar](lockbox_26.2_neoforge_0.3.0.jar?raw=1) · NeoForge 26.2.0.41-beta+ | 25+ |
 
 Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.3.0 (2026-12-29)
+Works on Minecraft 26.2.
+
+- Shortens the five lock timers to 10, 9, 8, 7 and 6 seconds, tightens timing windows and reduces allowed misses. Master needs +2 Chance for one spare miss, but anyone can try.
+- Removes streak bonuses. Perfect hits on new pins still grant one second.
+- Adds optional reward chest integration with a loot percentage and a flawless bonus. Ordinary chest loot is unchanged. Update both server and clients together.
+- Updates the browser game to match the new presets, with pick wear and an attribute toggle for practice.
 
 ### 0.2.3 (2026-12-28)
 Works on Minecraft 26.2.
