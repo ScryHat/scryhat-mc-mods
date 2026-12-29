@@ -27,5 +27,9 @@ Map-authored chest locks, skeleton keys and a timed lockpicking game.
 | 26.2 | 0.3.1 | [Fabric](26.2/lockbox_26.2_fabric_0.3.1.jar?raw=1) | [NeoForge](26.2/lockbox_26.2_neoforge_0.3.1.jar?raw=1) | [Changes](26.2/README.md) |
 | 26.3 | 0.3.1 | [Fabric](26.3/lockbox_26.3_fabric_0.3.1.jar?raw=1) | [NeoForge](26.3/lockbox_26.3_neoforge_0.3.1.jar?raw=1) | [Changes](26.3/README.md) |
 | 26.4 | 0.3.1 | [Fabric](26.4/lockbox_26.4_fabric_0.3.1.jar?raw=1) | [NeoForge](26.4/lockbox_26.4_neoforge_0.3.1.jar?raw=1) | [Changes](26.4/README.md) |
+| 26.1 | 0.3.2 | [Fabric](26.1/lockbox_26.1_fabric_0.3.2.jar?raw=1) | [NeoForge](26.1/lockbox_26.1_neoforge_0.3.2.jar?raw=1) | [Changes](26.1/README.md) |
+| 26.2 | 0.3.2 | [Fabric](26.2/lockbox_26.2_fabric_0.3.2.jar?raw=1) | [NeoForge](26.2/lockbox_26.2_neoforge_0.3.2.jar?raw=1) | [Changes](26.2/README.md) |
+| 26.3 | 0.3.2 | [Fabric](26.3/lockbox_26.3_fabric_0.3.2.jar?raw=1) | [NeoForge](26.3/lockbox_26.3_neoforge_0.3.2.jar?raw=1) | [Changes](26.3/README.md) |
+| 26.4 | 0.3.2 | [Fabric](26.4/lockbox_26.4_fabric_0.3.2.jar?raw=1) | [NeoForge](26.4/lockbox_26.4_neoforge_0.3.2.jar?raw=1) | [Changes](26.4/README.md) |
 
 See each version's README for requirements and the [installation guide](../../README.md#fabric-or-neoforge).
