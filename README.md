@@ -230,9 +230,9 @@ pack releases are unchanged. No catalog write token or inherited secrets belong 
    manifest and checksums from the committed metadata and both JARs. It never runs source code.
    The importer creates missing files under `mods/treasure/` only, refusing conflicting content.
    Imports serialize; a concurrent main update rejects the push rather than force-pushing. Rerun
-   after resolving conflicts. Identical imports are no-ops. A changed import explicitly dispatches
-   **Deploy site** because bot pushes do not trigger it. If dispatch fails after push, manually run
-   **Deploy site** on `main`.
+   after resolving conflicts. Identical imports are no-ops. A changed import calls **Deploy site**
+   directly on the updated `main` because bot pushes do not trigger push workflows. If deployment
+   fails after push, run **Import approved beta** with **Redeploy** checked to retry without rewriting files.
 
 For another version or project, review the source identity, embedded descriptors, requirements,
 approved version, and destination files before changing the allowlist. Preserve earlier artifacts;
