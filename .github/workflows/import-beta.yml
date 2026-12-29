@@ -1,0 +1,52 @@
+name: Import approved beta
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: catalog-beta-import
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  import:
+    if: github.repository == 'ScryHat/scryhat-mc-mods' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test import guards
+        run: python -B scripts/test_beta.py
+      - name: Verify source run, assets and catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B scripts/import_beta.py
+          node scripts/build-site.mjs
+      - name: Push only new files and dispatch Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! -d mods/treasure ]]; then exit 0; fi
+          git add -- mods/treasure
+          if git diff --cached --quiet; then
+            echo "No catalog changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Import verified Treasure beta for Minecraft 26.2"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

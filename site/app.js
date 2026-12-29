@@ -47,8 +47,13 @@ function formatSize(bytes) {
 const state = {
   data: null,
   type: "mods",
+  channel: "stable",
   preparing: false,
-  get projects() { return this.data[this.type]; },
+  get projects() {
+    return this.data[this.type].map((project) => ({
+      ...project, releases: project.releases.filter((r) => (r.channel ?? "stable") === this.channel),
+    })).filter((project) => project.releases.length);
+  },
   get guide() { return INSTALL_GUIDES[this.type === "mods" ? this.loader : this.type]; },
   loader: "fabric",
   mc: null,
@@ -93,6 +98,7 @@ function selectedReleases() {
 
 function syncUrl() {
   const params = new URLSearchParams({ type: state.type });
+  if (state.channel === "beta") params.set("channel", "beta");
   if (state.type === "mods") params.set("loader", state.loader);
   if (state.mc) params.set("mc", state.mc);
   history.replaceState(null, "", `?${params}`);
@@ -102,6 +108,9 @@ function syncUrl() {
 
 function renderPicker() {
   $("type").value = state.type;
+  $("channel").value = state.channel;
+  $("channel-field").hidden = state.type !== "mods";
+  $("beta-warning").hidden = state.channel !== "beta";
   $("loader-field").hidden = state.type !== "mods";
   $("loaders").innerHTML = state.data.loaders
     .map((l) => `<input type="radio" name="loader" id="loader-${l}" value="${l}"${l === state.loader ? " checked" : ""}>` +
@@ -128,7 +137,7 @@ function renderMods() {
   const noun = TYPES[state.type];
   $("mods-heading").textContent = available.length
     ? `${available.length} ${noun}${available.length === 1 ? "" : "s"} for ${target}`
-    : `No ${noun}s published yet`;
+    : `No ${state.channel === "beta" ? "beta " : ""}${noun}s published yet`;
   $("mods").innerHTML = available.map((mod) => {
     const releases = releasesFor(mod);
     const release = shownRelease(mod);
@@ -145,6 +154,7 @@ function renderMods() {
         <div class="mod-title">
           <label for="pick-${esc(mod.id)}"><strong>${esc(mod.name)}</strong></label>
           <span class="tag">${esc(release.version)}</span>
+          ${release.channel === "beta" ? '<strong class="tag">Beta</strong>' : ""}
         </div>
         <p class="mod-desc">${esc(mod.description)}</p>
         <div class="mod-meta">
@@ -397,6 +407,12 @@ function bindEvents() {
   $("type").addEventListener("change", (e) => {
     state.selected.clear();
     state.type = e.target.value;
+    state.channel = "stable";
+    refresh();
+  });
+  $("channel").addEventListener("change", (e) => {
+    state.selected.clear();
+    state.channel = e.target.value;
     refresh();
   });
   $("loaders").addEventListener("change", (e) => { state.loader = e.target.value; refresh(); });
@@ -460,6 +476,7 @@ async function init() {
   state.loader = state.data.loaders.includes(loader) ? loader : state.data.loaders[0];
   const type = params.get("type");
   if (Object.hasOwn(TYPES, type)) state.type = type;
+  if (state.type === "mods" && params.get("channel") === "beta") state.channel = "beta";
   state.mc = params.get("mc");
 
   bindEvents();

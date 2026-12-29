@@ -11,6 +11,10 @@ version, then select one release or download several together. Only mods need a 
 
 Extract a multi-download bundle once. Leave individual pack ZIPs intact.
 
+Mods default to **Stable**. Choose [Beta for Minecraft 26.2](https://mcmods.scryhat.com/?type=mods&channel=beta&loader=fabric&mc=26.2)
+to see prereleases, then pick Fabric or NeoForge. Switching channels clears your selection.
+Back up your world before trying a beta.
+
 ## Mods
 
 | Mod | What it does | Minecraft | Loaders | Latest |
@@ -189,6 +193,52 @@ pick one loader per world.
 
 An optional `<modid>_<mc>_both_<version>.zip` alongside the matching Fabric and NeoForge JARs
 is mirrored on Pages for direct links. The picker still offers only the appropriate JAR. Install just one loader's JAR.
+
+## Publishing a mod beta (Treasure pilot)
+
+Only `ScryHat/treasure` (repository ID `1514719473`) is enabled. Existing stable publishers and
+pack releases are unchanged. No catalog write token or inherited secrets belong in a mod repository.
+
+1. In the caller, commit a root `beta.json` like [Treasure's](https://github.com/ScryHat/treasure/blob/main/beta.json).
+   Use exactly `id`, `minecraft`, `version` (`x.y.z-beta.N`), `name`, `side`, plain-text `description`
+   and `changelog`, and `requirements` keyed by `fabric` and `neoforge`, each a list of `{name, min}`.
+   The pilot uses slug `treasure`, embedded ID `scryhat_treasure`, Java 25 and Minecraft 26.2.
+   Both loader descriptors must match the release and the dependency constraints in `scripts/beta.py`.
+2. Keep an executable `gradlew`. `./gradlew --no-daemon clean build` must run the tests and produce
+   one production JAR in each loader's `build/libs/` (sources, javadoc and dev classifiers excluded).
+   In `.github/workflows/beta.yml` use:
+
+   ```yaml
+   name: Beta
+   on:
+     push:
+       branches: [main]
+   permissions:
+     contents: write
+   jobs:
+     beta:
+       uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-beta.yml@2a22b529d65a2309ba50815625d200c3958ba17e
+   ```
+
+3. A read-only job builds the caller. A separate publisher checks both archives and the committed
+   metadata, then uses the caller's `GITHUB_TOKEN` to publish `v<version>` as a GitHub prerelease,
+   never Latest. Assets: two catalog-named JARs, `manifest.json` (source commit, run, requirements
+   and hashes), and `SHA256SUMS`. A published tag is never replaced. Fixes require a new beta number.
+4. After the source run succeeds, run [Import approved beta](https://github.com/ScryHat/scryhat-mc-mods/actions/workflows/import-beta.yml)
+   on catalog `main` or wait for the six-hour schedule. The catalog accepts only the reviewed tag
+   (`v0.1.0-beta.1`), validates the release, tag, source run and workflow pin, and reconstructs the
+   manifest and checksums from the committed metadata and both JARs. It never runs source code.
+   The importer creates missing files under `mods/treasure/` only, refusing conflicting content.
+   Imports serialize; a concurrent main update rejects the push rather than force-pushing. Rerun
+   after resolving conflicts. Identical imports are no-ops. A changed import explicitly dispatches
+   **Deploy site** because bot pushes do not trigger it. If dispatch fails after push, manually run
+   **Deploy site** on `main`.
+
+For another version or project, review the source identity, embedded descriptors, requirements,
+approved version, and destination files before changing the allowlist. Preserve earlier artifacts;
+merge any README or metadata changes separately rather than permitting overwrites. Pin a reviewed
+publisher script commit in `publish-beta.yml`, then pin the workflow commit in both the caller and
+`scripts/import_beta.py`. Do not enable any other callers as part of this pilot.
 
 ## Adding a pack release
 

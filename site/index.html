@@ -27,6 +27,13 @@
           <option value="resourcepacks">Resource packs</option>
         </select>
       </div>
+      <div class="field" id="channel-field">
+        <label for="channel">Channel</label>
+        <select id="channel">
+          <option value="stable">Stable</option>
+          <option value="beta">Beta</option>
+        </select>
+      </div>
       <fieldset class="field" id="loader-field">
         <legend>Loader</legend>
         <div class="segmented" id="loaders"></div>
@@ -42,6 +49,7 @@
     </section>
 
     <p class="status" id="status" role="status">Loading downloads…</p>
+    <p class="hint" id="beta-warning" hidden><strong>Beta releases</strong> may have bugs. Back up your world before installing.</p>
 
     <section aria-labelledby="mods-heading" id="mods-section" hidden>
       <div class="list-head">

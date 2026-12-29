@@ -1,5 +1,6 @@
 """Shared release contract. Only the publish job gets write access to the caller."""
 
+import base64
 import hashlib
 import io
 import json
@@ -28,7 +29,7 @@ def require(condition, message):
 
 
 def api(path, *, raw=False):
-    args = ["gh", "api", f"repos/{REPO}/{path}"]
+    args = ["gh", "api", f"repos/{REPO}/{path}".rstrip("/")]
     if raw:
         args.extend(["-H", "Accept: application/octet-stream"])
     data = subprocess.check_output(args)
@@ -39,7 +40,6 @@ def metadata(sha):
     require(re.fullmatch("[0-9a-f]{40}", sha), "Invalid source SHA")
     blob = api(f"contents/beta.json?ref={sha}")
     require(blob["type"] == "file" and blob["size"] <= 8192, "Invalid beta.json")
-    import base64
     meta = json.loads(base64.b64decode(blob["content"]))
     validate_metadata(meta)
     return meta

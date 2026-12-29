@@ -87,6 +87,7 @@ function readProject(type, id) {
       }
       releases.push({
         mc, loader, version, path,
+        channel: /-beta(?:\.|$)/i.test(version) ? "beta" : "stable",
         // Every Minecraft version to offer it for; mc is the folder it is in.
         mcs: [...new Set([mc, ...(worksOn[mc] ?? [])])],
         size: statSync(join(mcDir, file)).size,
