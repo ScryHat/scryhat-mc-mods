@@ -10,10 +10,17 @@ Install one loader's jar on both the server and every client. Back to [Lockbox](
 | 0.2.2 | [jar](lockbox_26.4_fabric_0.2.2.jar?raw=1) · Fabric Loader 0.20.1+, Fabric API 0.169.4+26.4 or newer for your Minecraft version | [jar](lockbox_26.4_neoforge_0.2.2.jar?raw=1) · NeoForge 26.4.0.34-beta+ | 25+ |
 | 0.2.3 | [jar](lockbox_26.4_fabric_0.2.3.jar?raw=1) · Fabric Loader 0.20.1+, Fabric API 0.169.4+26.4 or newer for your Minecraft version | [jar](lockbox_26.4_neoforge_0.2.3.jar?raw=1) · NeoForge 26.4.0.34-beta+ | 25+ |
 | 0.3.0 | [jar](lockbox_26.4_fabric_0.3.0.jar?raw=1) · Fabric Loader 0.20.1+, Fabric API 0.169.4+26.4 or newer for your Minecraft version | [jar](lockbox_26.4_neoforge_0.3.0.jar?raw=1) · NeoForge 26.4.0.34-beta+ | 25+ |
+| 0.3.1 | [jar](lockbox_26.4_fabric_0.3.1.jar?raw=1) · Fabric Loader 0.20.1+, Fabric API 0.169.4+26.4 or newer for your Minecraft version | [jar](lockbox_26.4_neoforge_0.3.1.jar?raw=1) · NeoForge 26.4.0.34-beta+ | 25+ |
 
 Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.3.1 (2026-12-29)
+Works on Minecraft 26.4 and 26.4.1.
+
+- Shows a skull beside Start when a reward chest's final jam destroys it for everyone. Hover over the skull or Start to see the salvage warning. No extra confirmation is required.
+- Adds the optional `RewardLocks.Target.breakOnFailure()` flag. Older clients can still use keys and ordinary locks, but need the update to pick flagged chests.
 
 ### 0.3.0 (2026-12-29)
 Works on Minecraft 26.4 and 26.4.1.

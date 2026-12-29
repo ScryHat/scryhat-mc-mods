@@ -8,10 +8,17 @@ Install one loader's jar on both the server and every client. Back to [Lockbox](
 |---|---|---|---|
 | 0.2.3 | [jar](lockbox_26.3_fabric_0.2.3.jar?raw=1) · Fabric Loader 0.19.5+, Fabric API 0.161.0+26.3 or newer for your Minecraft version | [jar](lockbox_26.3_neoforge_0.2.3.jar?raw=1) · NeoForge 26.3.0.76+ | 25+ |
 | 0.3.0 | [jar](lockbox_26.3_fabric_0.3.0.jar?raw=1) · Fabric Loader 0.19.5+, Fabric API 0.161.0+26.3 or newer for your Minecraft version | [jar](lockbox_26.3_neoforge_0.3.0.jar?raw=1) · NeoForge 26.3.0.76+ | 25+ |
+| 0.3.1 | [jar](lockbox_26.3_fabric_0.3.1.jar?raw=1) · Fabric Loader 0.19.5+, Fabric API 0.161.0+26.3 or newer for your Minecraft version | [jar](lockbox_26.3_neoforge_0.3.1.jar?raw=1) · NeoForge 26.3.0.76+ | 25+ |
 
 Installation: [Fabric](../../../README.md#installing-a-fabric-mod) or [NeoForge](../../../README.md#installing-a-neoforge-mod).
 
 ## Changelog
+
+### 0.3.1 (2026-12-29)
+Works on Minecraft 26.3.
+
+- Shows a skull beside Start when a reward chest's final jam destroys it for everyone. Hover over the skull or Start to see the salvage warning. No extra confirmation is required.
+- Adds the optional `RewardLocks.Target.breakOnFailure()` flag. Older clients can still use keys and ordinary locks, but need the update to pick flagged chests.
 
 ### 0.3.0 (2026-12-29)
 Works on Minecraft 26.3.
