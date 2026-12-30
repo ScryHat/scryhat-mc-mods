@@ -216,7 +216,9 @@ retry the import with **Redeploy** checked.
    layout and exact loader constraints in [mod-projects.json](scripts/mod-projects.json). Existing
    projects use their checked-in `mod.json`; new metadata stays in policy until first publication.
    Keep `worksOn` patch aliases and `optional` integrations in the catalog. Requirements use `min`
-   (`*` means any compatible build) and optional exclusive `below`.
+   (`*` means any compatible build) and optional exclusive `below`. The site lists a mod's `optional` integrations
+   under **Suggested** while that mod is selected. Mods to suggest whatever is selected go in
+   [mods/suggested.json](mods/suggested.json), in the same format; add new Minecraft versions there too.
 2. Merge catalog policy before enabling a caller. Pin the publisher code commit in
    [publish-mod.yml](.github/workflows/publish-mod.yml), then allow the immutable workflow revision
    in [import_mods.py](scripts/import_mods.py). Preserve pinned commits. Vitals requires the corrected

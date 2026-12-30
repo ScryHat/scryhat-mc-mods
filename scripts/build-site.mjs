@@ -28,6 +28,24 @@ export function compareVersions(a, b) {
   return 0;
 }
 
+// Checks a list of suggested mods, each with the loaders to list it for per Minecraft version, e.g.
+// { "name": "...", "url": "https://...", "versions": { "26.4": ["fabric"] } }.
+function checkSuggestions(list, where) {
+  if (!Array.isArray(list)) { fail(`${where} must be a list`); return false; }
+  for (const mod of list) {
+    if (typeof mod?.name !== "string" || !mod.name.trim() || typeof mod.url !== "string" || !mod.url.startsWith("https://")) {
+      fail(`${where}: each mod needs a "name" and an https "url"`);
+      return false;
+    }
+    const lists = Object.values(mod.versions ?? {});
+    if (!lists.length || lists.some((l) => !Array.isArray(l) || !l.length || l.some((loader) => !LOADERS.includes(loader)))) {
+      fail(`${where}: "${mod.name}" needs "versions", with a list of loaders for each`);
+      return false;
+    }
+  }
+  return true;
+}
+
 function readProject(type, id) {
   const folder = `${type}/${id}`;
   const dir = join(root, folder);
@@ -54,19 +72,9 @@ function readProject(type, id) {
     }
   }
 
-  // Other mods this one works with but doesn't need, and the loaders to list each for per Minecraft version, e.g.
-  // { "name": "...", "url": "https://...", "versions": { "26.4": ["fabric"] } }.
+  // Other mods this one suggests but doesn't need.
   const optional = meta.optional ?? [];
-  if (!Array.isArray(optional)) return fail(`${folder}/${metadata}: optional must be a list`);
-  for (const mod of optional) {
-    if (typeof mod?.name !== "string" || !mod.name.trim() || typeof mod.url !== "string" || !mod.url.startsWith("https://")) {
-      return fail(`${folder}/${metadata}: each optional mod needs a "name" and an https "url"`);
-    }
-    const lists = Object.values(mod.versions ?? {});
-    if (!lists.length || lists.some((l) => !Array.isArray(l) || !l.length || l.some((loader) => !LOADERS.includes(loader)))) {
-      return fail(`${folder}/${metadata}: optional "${mod.name}" needs "versions", with a list of loaders for each`);
-    }
-  }
+  if (!checkSuggestions(optional, `${folder}/${metadata}: optional`)) return;
 
   const releases = [];
   for (const mc of readdirSync(dir)) {
@@ -116,6 +124,12 @@ for (const type of ["mods", "datapacks", "resourcepacks"]) {
     .map((entry) => entry.name).sort().map((id) => readProject(type, id));
 }
 
+// Mods suggested whichever ones are selected.
+let suggested;
+try { suggested = JSON.parse(readFileSync(join(root, "mods/suggested.json"), "utf8")); }
+catch (e) { fail(`mods/suggested.json: ${e.message}`); }
+if (suggested !== undefined) checkSuggestions(suggested, "mods/suggested.json");
+
 if (errors.length) {
   console.error(`Site build failed:\n  ${errors.join("\n  ")}`);
   process.exit(1);
@@ -154,7 +168,7 @@ const loaders = LOADERS.filter((l) => mods.some((m) => m.releases.some((r) => r.
 const mcVersions = [...new Set(mods.flatMap((m) => m.releases.flatMap((r) => r.mcs)))].sort((a, b) => compareVersions(b, a));
 writeFileSync(
   join(out, "mods.json"),
-  JSON.stringify({ generated: new Date().toISOString(), loaders, mcVersions, ...catalog }, null, 2) + "\n",
+  JSON.stringify({ generated: new Date().toISOString(), loaders, mcVersions, suggested, ...catalog }, null, 2) + "\n",
 );
 // GitHub Pages runs Jekyll on uploads unless told not to; nothing here needs it.
 writeFileSync(join(out, ".nojekyll"), "");

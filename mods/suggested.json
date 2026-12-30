@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Distant Horizons",
+    "url": "https://modrinth.com/mod/distanthorizons",
+    "versions": {
+      "26.4.1": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.4": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.3": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.2": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.1.2": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.1.1": [
+        "fabric",
+        "neoforge"
+      ],
+      "26.1": [
+        "fabric",
+        "neoforge"
+      ]
+    }
+  }
+]
