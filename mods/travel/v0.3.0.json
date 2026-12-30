@@ -1,0 +1,30 @@
+{
+  "commit": "d6cc5fa7213b65b9e6ac7cb93cdcf51e34fcfa74",
+  "lines": [
+    "26.1",
+    "26.2",
+    "26.3",
+    "26.4"
+  ],
+  "modId": "travel",
+  "release": {
+    "changelog": "New: paths that make players faster. Operators choose the blocks and how much faster players walk on each with /travel path set, for example /travel path set minecraft:dirt_path 50 for 50% faster. /travel path delay sets how many seconds a player has to be on the block before the speed starts, and /travel path duration how many seconds it lasts after leaving it. /travel path list shows all active settings, and /travel path remove puts a block back to normal. No block is faster by default, and settings are saved with each world. Mobs and mounts are not affected.",
+    "channel": "stable",
+    "version": "0.3.0"
+  },
+  "repository": "ScryHat/travel",
+  "repositoryId": 1507838989,
+  "run": 52858816692,
+  "schema": 1,
+  "sha256": {
+    "travel_26.1_fabric_0.3.0.jar": "d215980a25ae341e23829048b5acffd414ee2969ec916a1224006c40ba6a0ea6",
+    "travel_26.1_neoforge_0.3.0.jar": "e73284c93ef93f5adafe5d3bf3a0666c348256df0bdf6344a8c54719e18b559d",
+    "travel_26.2_fabric_0.3.0.jar": "58e5dfa2180b10a0cfd7141f1bfd5244575773360d6d5851b13cda0c75f815d7",
+    "travel_26.2_neoforge_0.3.0.jar": "033d2b8ca0e098414cabfca9c9c7a786bd41517cbdf3c527eac80ebcaf41a7f3",
+    "travel_26.3_fabric_0.3.0.jar": "90504bc518d78fec9725dd76c99887558c029d55fd5eb245eb979e0b5cb11b0c",
+    "travel_26.3_neoforge_0.3.0.jar": "a009bb8c584e9a854132d28c8ee95325e9cb72b3934ec81308a9836bd41dc6b1",
+    "travel_26.4_fabric_0.3.0.jar": "665b7e41a2955d93070e82b6b173820f9b07a37322e66651ddbfd723351bda34",
+    "travel_26.4_neoforge_0.3.0.jar": "4d3032a116a8e3a735f626590c72c5d214b4a2c6c041ebc5dbace7983c357da2"
+  },
+  "slug": "travel"
+}
