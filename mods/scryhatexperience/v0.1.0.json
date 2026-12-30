@@ -1,0 +1,30 @@
+{
+  "commit": "417b117fb10c0456c05526ef4b048849294a4195",
+  "lines": [
+    "26.1",
+    "26.2",
+    "26.3",
+    "26.4"
+  ],
+  "modId": "scryhatexperience",
+  "release": {
+    "changelog": "First release, for Minecraft 26.1, 26.2, 26.3 and 26.4 on Fabric and NeoForge. Installing it changes nothing until you change something with /experience scaling. Set how much experience players gain, and pick one of four ways to decide what a level costs: vanilla, linear, compounding or soft_cap, each with its own numbers. The check command compares your setup to the base game, and the mob command shows what a mob gives and how many you have to kill for your next level.",
+    "channel": "stable",
+    "version": "0.1.0"
+  },
+  "repository": "ScryHat/experience",
+  "repositoryId": 1518632951,
+  "run": 52853660080,
+  "schema": 1,
+  "sha256": {
+    "scryhatexperience_26.1_fabric_0.1.0.jar": "3033789955e962be6608da0638d31bf676dda3363e19394a713ec8bd9718aa28",
+    "scryhatexperience_26.1_neoforge_0.1.0.jar": "233b39310ee8963e6ca5099dc9703572f061f452863c16c9169f2c7cfcac74ed",
+    "scryhatexperience_26.2_fabric_0.1.0.jar": "d40749bfea65294130048cf652a226abfb535367f4504a844428d0b9c12f17db",
+    "scryhatexperience_26.2_neoforge_0.1.0.jar": "64efe9121356390d56ab8d75e8bb189ecf810796567ba7fa8e448a90c728e0a1",
+    "scryhatexperience_26.3_fabric_0.1.0.jar": "06084cbea64cf20b35fad605d416a44a2700b4d8ad0251bc509de45636b0a07f",
+    "scryhatexperience_26.3_neoforge_0.1.0.jar": "99982c96c098333730e5a2f9b7e666a3eb7cf5665c876d0f352c0971233bcd09",
+    "scryhatexperience_26.4_fabric_0.1.0.jar": "620e1d26ce4a137d15811e9a52ab58cad46a50ee64ae11a422333e42a6c5e70e",
+    "scryhatexperience_26.4_neoforge_0.1.0.jar": "57d7fed5910fecd58af2634ac0fb9214968b12cf4921af0f57172ae63793cc53"
+  },
+  "slug": "scryhatexperience"
+}
