@@ -142,12 +142,10 @@ function renderMods() {
     const releases = releasesFor(mod);
     const release = shownRelease(mod);
     const isSelected = state.selected.has(mod.id);
-    // Only offer a version choice when there is one; the tag beside the name always shows the chosen version.
-    const versionControl = releases.length > 1
-      ? `<span>Version <select data-version-for="${esc(mod.id)}" aria-label="${esc(mod.name)} version">` +
-        releases.map((r, i) => `<option value="${esc(r.version)}"${r.version === release.version ? " selected" : ""}>${esc(r.version)}${i === 0 ? " (latest)" : ""}</option>`).join("") +
-        `</select></span>`
-      : "";
+    // Shown even for a single version, so every card looks the same.
+    const versionControl = `<span>Version <select data-version-for="${esc(mod.id)}" aria-label="${esc(mod.name)} version">` +
+      releases.map((r, i) => `<option value="${esc(r.version)}"${r.version === release.version ? " selected" : ""}>${esc(r.version)}${i === 0 ? " (latest)" : ""}</option>`).join("") +
+      `</select></span>`;
     return `
       <li class="mod${isSelected ? " selected" : ""}" data-mod="${esc(mod.id)}">
         <input type="checkbox" id="pick-${esc(mod.id)}"${isSelected ? " checked" : ""}>
