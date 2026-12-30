@@ -170,75 +170,69 @@ pick one loader per world.
 - **Logs** are in `.minecraft/logs/latest.log` (or the server's `logs/latest.log`). On a crash, the report is in
   `crash-reports/`.
 
-## Adding a release (for maintainers)
-1. Build the mod's release jars with its `./gradlew build`. A mod built for both loaders makes one jar per loader
-   (Base Defense: `fabric/build/libs/` and `neoforge/build/libs/`). Use the plain jars, not the `-sources` ones.
-2. Name each jar `<modid>_<minecraft version>_<loader>_<mod version>.jar`.
-3. Put it in `mods/<modid>/<minecraft version>/`. For a new mod, create `mods/<modid>/README.md` like
-   [Base Defense's](mods/basedefense/README.md): what the mod does, its source repo and a downloads table. For a new
-   Minecraft version, create the folder with a README listing the loader, library and Java versions for each loader
-   it has jars for.
-   Add the same requirements to `mods/<modid>/mod.json` (create it for a new mod, like
-   [Base Defense's](mods/basedefense/mod.json)): under `requirements`, the Minecraft version, then the loader, then a
-   list of `{ "name", "min" }`. The download site merges these when several mods are picked.
-   If the jars in a version folder also run on other Minecraft versions, list those in `mod.json` so the site offers
-   them there too: `"worksOn": { "26.4": ["26.4.1"] }`. It applies to every jar in that folder.
-   If the mod works with another mod but doesn't need it, list that under `optional` in `mod.json`, with the loaders it
-   is available for on each Minecraft version. The site shows it as optional there, and nowhere else:
-   `"optional": [{ "name": "Other Mod", "url": "https://...", "versions": { "26.4": ["fabric", "neoforge"] } }]`.
-4. Add the release to the **Changelog** in that version folder's README, newest first, with the date.
-5. Keep earlier versions alongside the new one. Update the downloads table in the mod's README and the **Minecraft**
-   and **Latest** columns in the table above.
-6. Commit with a message like `basedefense 0.1.0 for Minecraft 26.4 (Fabric)` or `... (Fabric, NeoForge)`.
+## Publishing a mod release
 
-An optional `<modid>_<mc>_both_<version>.zip` alongside the matching Fabric and NeoForge JARs
-is mirrored on Pages for direct links. The picker still offers only the appropriate JAR. Install just one loader's JAR.
+**Ordinary pushes and migration branches do not publish.** To release, change the project's Gradle
+version and add or change `release.json` at the root of the **mod repository** in the same push to
+`main`. Use exactly these fields (example only):
 
-## Publishing a mod beta (Treasure pilot)
+```json
+{"version":"1.2.3","channel":"stable","changelog":"Fixes a crash when reopening a world."}
+```
 
-Only `ScryHat/treasure` (repository ID `1514719473`) is enabled. Existing stable publishers and
-pack releases are unchanged. No catalog write token or inherited secrets belong in a mod repository.
+Use `x.y.z` for stable or `x.y.z-beta.N` with `"channel":"beta"` for prereleases, starting at
+`beta.1`. Use plain text for the changelog. The seven existing multi-line projects are stable-only,
+Treasure is beta-only, and new projects remain unpublished until explicit release intent.
+Both loader descriptors must match the requested version. A tag, draft or catalog version already
+in use is not replaced. Use a new version for fixes. Do not add a catalog secret to a mod workflow.
 
-1. In the caller, commit a root `beta.json` like [Treasure's](https://github.com/ScryHat/treasure/blob/main/beta.json).
-   Use exactly `id`, `minecraft`, `version` (`x.y.z-beta.N`), `name`, `side`, plain-text `description`
-   and `changelog`, and `requirements` keyed by `fabric` and `neoforge`, each a list of `{name, min}`.
-   The pilot uses slug `treasure`, embedded ID `scryhat_treasure`, Java 25 and Minecraft 26.2.
-   Both loader descriptors must match the release and the dependency constraints in `scripts/beta.py`.
-2. Keep an executable `gradlew`. `./gradlew --no-daemon clean build` must run the tests and produce
-   one production JAR in each loader's `build/libs/` (sources, javadoc and dev classifiers excluded).
-   In `.github/workflows/beta.yml` use:
+After the project's checks pass, a read-only Java 25 build stages the Fabric and NeoForge JARs for
+every approved base line. Single-line projects use `clean build`. Multi-line projects use `build
+releaseJars` with `-Pmc` or `-Pminecraft` as appropriate. Newest-patch runs remain tests only.
+Vitals uses `release` and `scripts/verify.py`; its combined ZIP contains exactly the two JARs.
+Datapack and resource pack ZIPs have distinct GitHub asset names but retain their original names
+in separate catalog folders. The HUD editor is independent.
+
+The write job checks out only pinned publisher code and a snapshot of catalog policy, never caller
+code. It checks the release intent again, validates the archives and creates `v<version>` in the
+originating repository with `manifest.json` and `SHA256SUMS`. Betas are prereleases, never Latest.
+
+## Importing and onboarding
+
+[Import verified mod releases](.github/workflows/import-mods.yml) runs every six hours or manually on
+catalog `main`. It checks public repository identity, the source tag, successful push run, reusable
+workflow pin, committed intent, asset names, descriptors and hashes. Only the two original Treasure
+manifests are accepted under the old pilot contract. Existing receipts and release files are retained.
+New releases add their files and changelog entries; project overview tables are maintained separately.
+The picker reads the generated catalog, not those tables.
+
+Imports are serialized. A conflicting file or non-fast-forward push stops publication; review the
+conflict and rerun, never force-push. An unchanged import skips deployment. A changed import calls
+**Deploy site** directly because bot pushes do not trigger push workflows. If deployment alone fails,
+retry the import with **Redeploy** checked.
+
+1. Review the public repository name and numeric ID, catalog slug, embedded ID, channels, build
+   layout and exact loader constraints in [mod-projects.json](scripts/mod-projects.json). Existing
+   projects use their checked-in `mod.json`; new metadata stays in policy until first publication.
+   Keep `worksOn` patch aliases and `optional` integrations in the catalog. Requirements use `min`
+   (`*` means any compatible build) and optional exclusive `below`.
+2. Merge catalog policy before enabling a caller. Pin the publisher code commit in
+   [publish-mod.yml](.github/workflows/publish-mod.yml), then allow the immutable workflow revision
+   in [import_mods.py](scripts/import_mods.py). Preserve pinned commits. Vitals requires the corrected
+   bundle layout. A policy-only change does not require repinning code.
+3. In the caller's `.github/workflows/release.yml`, use a `push` trigger restricted to `main`.
+   Keep existing checks read-only and use their real job IDs in `needs`. Example job:
 
    ```yaml
-   name: Beta
-   on:
-     push:
-       branches: [main]
-   permissions:
-     contents: write
-   jobs:
-     beta:
-       uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-beta.yml@2a22b529d65a2309ba50815625d200c3958ba17e
+   publish:
+     needs: [checks]
+     permissions:
+       contents: write
+     uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-mod.yml@9b1ae939d9d727101169365e461c5e1a09379263
    ```
 
-3. A read-only job builds the caller. A separate publisher checks both archives and the committed
-   metadata, then uses the caller's `GITHUB_TOKEN` to publish `v<version>` as a GitHub prerelease,
-   never Latest. Assets: two catalog-named JARs, `manifest.json` (source commit, run, requirements
-   and hashes), and `SHA256SUMS`. A published tag is never replaced. Fixes require a new beta number.
-4. After the source run succeeds, run [Import approved beta](https://github.com/ScryHat/scryhat-mc-mods/actions/workflows/import-beta.yml)
-   on catalog `main` or wait for the six-hour schedule. The catalog accepts only the reviewed tag
-   (`v0.1.0-beta.1`), validates the release, tag, source run and workflow pin, and reconstructs the
-   manifest and checksums from the committed metadata and both JARs. It never runs source code.
-   The importer creates missing files under `mods/treasure/` only, refusing conflicting content.
-   Imports serialize; a concurrent main update rejects the push rather than force-pushing. Rerun
-   after resolving conflicts. Identical imports are no-ops. A changed import calls **Deploy site**
-   directly on the updated `main` because bot pushes do not trigger push workflows. If deployment
-   fails after push, run **Import approved beta** with **Redeploy** checked to retry without rewriting files.
-
-For another version or project, review the source identity, embedded descriptors, requirements,
-approved version, and destination files before changing the allowlist. Preserve earlier artifacts;
-merge any README or metadata changes separately rather than permitting overwrites. Pin a reviewed
-publisher script commit in `publish-beta.yml`, then pin the workflow commit in both the caller and
-`scripts/import_beta.py`. Do not enable any other callers as part of this pilot.
+4. Run `python3.13 -B scripts/test_releases.py` and `node scripts/build-site.mjs` locally.
+   Do not add `release.json` when onboarding or change previously published versions.
 
 ## Adding a pack release
 

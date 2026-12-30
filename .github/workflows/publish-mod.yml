@@ -1,0 +1,146 @@
+name: Publish verified mod release
+
+on: workflow_call
+
+permissions: {}
+
+concurrency:
+  group: publish-mod-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository_owner == 'ScryHat' && !github.event.repository.private &&
+      !github.event.deleted && !github.event.created && !github.event.forced
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      lines: ${{ steps.intent.outputs.lines }}
+      multi: ${{ steps.intent.outputs.multi }}
+      slug: ${{ steps.intent.outputs.slug }}
+      version: ${{ steps.intent.outputs.version }}
+      policy: ${{ steps.policy.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with: &publisher
+          repository: ScryHat/scryhat-mc-mods
+          ref: 25fada1d5228a503cc55e766cdf1c490ce42b9ad
+          path: publisher
+          sparse-checkout: scripts
+          persist-credentials: false
+      # Only data comes from catalog main. Both jobs use the same policy snapshot.
+      - uses: actions/checkout@v4
+        id: policy
+        with:
+          repository: ScryHat/scryhat-mc-mods
+          ref: main
+          path: policy
+          sparse-checkout-cone-mode: false
+          sparse-checkout: &data |
+            /scripts/mod-projects.json
+            /mods/*/mod.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Require new release intent and an approved public caller
+        id: intent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -EsB publisher/scripts/publish_mod.py plan
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build and stage every base line, never patch-test builds
+        shell: bash
+        env:
+          LINES: ${{ join(fromJSON(needs.plan.outputs.lines), ' ') }}
+          MULTI: ${{ needs.plan.outputs.multi }}
+          SLUG: ${{ needs.plan.outputs.slug }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          mkdir staged
+          for mc in $LINES; do
+            out="staged/release-$mc"
+            mkdir "$out"
+            if [[ "$MULTI" == false ]]; then
+              ./gradlew --no-daemon clean build
+              for loader in fabric neoforge; do
+                mapfile -d '' jars < <(find "$loader/build/libs" -maxdepth 1 -type f -name '*.jar' \
+                  ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-dev.jar' -print0)
+                [[ ${#jars[@]} == 1 ]] || { echo "Expected one $loader release JAR"; exit 1; }
+                cp "${jars[0]}" "$out/$loader.jar"
+              done
+              continue
+            fi
+            dir="build/release/$mc"
+            case "$SLUG" in
+              vitals)
+                ./gradlew --no-daemon -Pmc="$mc" release
+                dir="build/$mc/release/mods"
+                cp "build/$mc/release/${SLUG}_${mc}_both_${VERSION}.zip" "$out/both.zip"
+                for kind in datapack resourcepack; do
+                  cp "build/$mc/release/$kind/${SLUG}_${mc}_${VERSION}.zip" "$out/$kind.zip"
+                done
+                ;;
+              lockbox|portaloutposts) ./gradlew --no-daemon -Pmc="$mc" build releaseJars ;;
+              *) ./gradlew --no-daemon -Pminecraft="$mc" build releaseJars ;;
+            esac
+            for loader in fabric neoforge; do
+              cp "$dir/${SLUG}_${mc}_${loader}_${VERSION}.jar" "$out/$loader.jar"
+            done
+          done
+          if [[ "$SLUG" == vitals ]]; then python3 scripts/verify.py; fi
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: staged-${{ github.run_id }}-${{ github.run_attempt }}
+          path: staged/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: *publisher
+      - uses: actions/checkout@v4
+        with:
+          repository: ScryHat/scryhat-mc-mods
+          ref: ${{ needs.plan.outputs.policy }}
+          path: policy
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *data
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: incoming
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recheck intent, validate archives and create a new caller release only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -EsB publisher/scripts/publish_mod.py publish

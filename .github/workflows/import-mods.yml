@@ -1,4 +1,4 @@
-name: Import approved beta
+name: Import verified mod releases
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       redeploy:
-        description: Redeploy an already imported beta after a Pages failure
+        description: Redeploy already imported releases after a Pages failure
         type: boolean
         default: false
 
@@ -18,7 +18,7 @@ permissions: {}
 
 jobs:
   import:
-    if: github.repository == 'ScryHat/scryhat-mc-mods' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ScryHat/scryhat-mc-mods' && github.repository_id == '1503691259' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -35,18 +35,17 @@ jobs:
         with:
           node-version: 22
       - name: Test import guards
-        run: python -B scripts/test_beta.py
+        run: python -B scripts/test_releases.py
       - name: Verify source run, assets and catalog
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -B scripts/import_beta.py
+          python -B scripts/import_mods.py
           node scripts/build-site.mjs
       - name: Push only new files
         id: commit
         run: |
-          if [[ ! -d mods/treasure ]]; then exit 0; fi
-          git add -- mods/treasure
+          git add -- mods datapacks resourcepacks
           if git diff --cached --quiet; then
             echo "No catalog changes"
             echo "deploy=${{ inputs.redeploy || false }}" >> "$GITHUB_OUTPUT"
@@ -54,7 +53,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Import verified Treasure beta for Minecraft 26.2"
+          git commit -m "Import verified ScryHat mod releases"
           git push origin HEAD:main
           echo "deploy=true" >> "$GITHUB_OUTPUT"
 
