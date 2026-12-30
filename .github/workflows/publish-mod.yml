@@ -95,7 +95,7 @@ jobs:
               vitals)
                 ./gradlew --no-daemon -Pmc="$mc" release
                 dir="build/$mc/release/mods"
-                cp "$dir/${SLUG}_${mc}_both_${VERSION}.zip" "$out/both.zip"
+                cp "build/$mc/release/${SLUG}_${mc}_both_${VERSION}.zip" "$out/both.zip"
                 for kind in datapack resourcepack; do
                   cp "build/$mc/release/$kind/${SLUG}_${mc}_${VERSION}.zip" "$out/$kind.zip"
                 done
