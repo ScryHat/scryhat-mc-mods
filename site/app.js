@@ -196,15 +196,17 @@ function optionalMods(mods) {
 }
 
 // Requirements of the selected mods (or of every listed mod when none is selected), merged by name with the
-// highest minimum version, and the optional mods that go with them.
+// highest minimum and lowest exclusive upper bound, plus optional integrations.
 function renderNeeds() {
   const picked = selectedReleases();
   const releases = picked.length ? picked.map((x) => x.release) : state.projects.map((m) => releasesFor(m)[0]).filter(Boolean);
   const needs = new Map();
   for (const r of releases) {
     for (const req of r.requires) {
-      const prev = needs.get(req.name);
-      if (!prev || compareVersions(req.min, prev) > 0) needs.set(req.name, req.min);
+      const range = needs.get(req.name) ?? {};
+      if (req.min !== "*" && (!range.min || compareVersions(req.min, range.min) > 0)) range.min = req.min;
+      if (req.below && (!range.below || compareVersions(req.below, range.below) < 0)) range.below = req.below;
+      needs.set(req.name, range);
     }
   }
   const optional = optionalMods(picked.length ? picked.map((x) => x.mod) : state.projects.filter((m) => releasesFor(m).length));
@@ -214,10 +216,11 @@ function renderNeeds() {
   const hint = PACK_HINTS[state.type];
   $("needs").hidden = !hint && needs.size === 0;
   $("needs-heading").textContent = hint ? `Installing ${TYPES[state.type]}s` : picked.length ? "You'll also need" : "These mods need";
-  $("needs-list").innerHTML = [...needs].map(([name, min]) => {
+  $("needs-list").innerHTML = [...needs].map(([name, { min, below }]) => {
     const link = REQUIREMENT_LINKS[name]?.(state.mc);
     const label = link ? `<a href="${esc(link)}" ${NEW_TAB}>${esc(name)}</a>` : esc(name);
-    return `<li>${label} ${esc(min)} or newer</li>`;
+    const version = min ? `${min} or newer` : `for Minecraft ${state.mc}`;
+    return `<li>${label} ${esc(version)}${below ? `, below ${esc(below)}` : ""}</li>`;
   }).join("");
   $("install-hint").innerHTML =
     `${hint ?? `New to ${esc(LOADER_NAMES[state.loader])}?`} Follow the <a href="${state.guide}" ${NEW_TAB}>installation guide</a>.`;

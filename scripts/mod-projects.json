@@ -1,0 +1,291 @@
+{
+  "alchemy": {
+    "id": 1514719946,
+    "slug": "alchemy",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_alchemy",
+    "metadata": {
+      "name": "ScryHat Alchemy",
+      "description": "Minecraft mod for alchemy and brewing.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/alchemy",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "armor": {
+    "id": 1515729010,
+    "slug": "scryhatarmor",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "scryhatarmor",
+    "dependencies": {"Damage Types": "damagetypes"}
+  },
+  "bard": {
+    "id": 1514719838,
+    "slug": "bard",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_bard",
+    "metadata": {
+      "name": "ScryHat Bard",
+      "description": "Six original instruments with two-handed carrying poses.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/bard",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "damage-types": {
+    "id": 1514502368,
+    "slug": "damagetypes",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "damagetypes"
+  },
+  "dungeons": {
+    "id": 1514720036,
+    "slug": "dungeons",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_dungeons",
+    "metadata": {
+      "name": "ScryHat Dungeons",
+      "description": "Minecraft mod for dungeons.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/dungeons",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "enchanting": {
+    "id": 1515317953,
+    "slug": "enchanting",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "wayward_realms_enchanting",
+    "metadata": {
+      "name": "Wayward Realms Enchanting",
+      "description": "Independent enchanting-table progression for Wayward Realms.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/enchanting",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.19.3"}, {"name": "Fabric API", "min": "*"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "~26.2", "java": ">=25", "fabricloader": ">=0.19.3", "fabric-api": "*"},
+      "neoforge": {"minecraft": "[26.2,26.3)", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "entities": {
+    "id": 1515317505,
+    "slug": "entities",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "wayward_realms_entities",
+    "metadata": {
+      "name": "Wayward Realms Entities",
+      "description": "Recruit villagers to defend their village on foot or horseback.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/entities",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.19.3"}, {"name": "Fabric API", "min": "*"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.19.3", "fabric-api": "*"},
+      "neoforge": {"minecraft": "[26.2,26.3)", "neoforge": "[26.2.0.95,)"}
+    }}
+  },
+  "entity-skills": {
+    "id": 1514720818,
+    "slug": "entity-skills",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_entity_skills",
+    "metadata": {
+      "name": "ScryHat Entity Skills",
+      "description": "Minecraft mod for shared player and mob abilities, including configurable attack telegraphs.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/entity-skills",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "*"}, {"name": "Spell Engine", "min": "1.10.9", "below": "1.11"}, {"name": "Spell Power", "min": "1.6.2"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Spell Engine", "min": "1.10.9", "below": "1.11"}, {"name": "Spell Power", "min": "1.6.2"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": "*", "spell_engine": ">=1.10.9 <1.11", "spell_power": ">=1.6.2"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)", "spell_engine": "[1.10.9,1.11)", "spell_power": "[1.6.2,)"}
+    }}
+  },
+  "equipment": {
+    "id": 1514719369,
+    "slug": "equipment",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_equipment",
+    "metadata": {
+      "name": "ScryHat Equipment",
+      "description": "Customizable equipment rolls, crafting, reinforcement, Gilding and salvage.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/equipment",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "*"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": "*"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "lockbox": {
+    "id": 1498107695,
+    "slug": "lockbox",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "lockbox"
+  },
+  "mc-base-defense": {
+    "id": 1498759439,
+    "slug": "basedefense",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "basedefense"
+  },
+  "mob-combat": {
+    "id": 1514725097,
+    "slug": "mob-combat",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "wayward_realms_mob_combat",
+    "metadata": {
+      "name": "ScryHat Mob Combat",
+      "description": "Timed melee with Better Combat profiles and optional authored encounter abilities.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/mob-combat",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "*"}, {"name": "Better Combat", "min": "3.2.2", "below": "3.3"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Better Combat", "min": "3.2.2", "below": "3.3"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": "*", "bettercombat": ">=3.2.2 <3.3"},
+      "neoforge": {"minecraft": "[26.2,26.3)", "neoforge": "[26.2.0.95,)", "bettercombat": "[3.2.2,3.3)"}
+    }}
+  },
+  "parties": {
+    "id": 1514719653,
+    "slug": "parties",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_parties",
+    "metadata": {
+      "name": "ScryHat Parties",
+      "description": "Player parties with shared mob XP and a health and effects HUD.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/parties",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "0.156.0"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": ">=0.156.0"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "portal-outposts": {
+    "id": 1507996583,
+    "slug": "portaloutposts",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "portaloutposts"
+  },
+  "quests": {
+    "id": 1514719741,
+    "slug": "quests",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_quests",
+    "metadata": {
+      "name": "ScryHat Quests",
+      "description": "Data-driven delivery quests, branching dialogue, overhead markers and a per-player journal.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/quests",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "0.156.0"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": ">=0.156.0"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
+    }}
+  },
+  "skill-gems": {
+    "id": 1514719565,
+    "slug": "skill-gems",
+    "lines": ["26.2"],
+    "channels": ["stable", "beta"],
+    "modId": "scryhat_skill_gems",
+    "metadata": {
+      "name": "ScryHat Skill Gems",
+      "description": "Socket active and passive skill gems, manage Energy and cast weapon-specific abilities through Spell Engine.",
+      "side": "both",
+      "source": "https://github.com/ScryHat/skill-gems",
+      "requirements": {"26.2": {
+        "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "*"}, {"name": "Spell Engine", "min": "1.10.9", "below": "1.10.10"}, {"name": "Spell Power", "min": "1.6.2"}, {"name": "Java", "min": "25"}],
+        "neoforge": [{"name": "NeoForge", "min": "26.2.0.95"}, {"name": "Spell Engine", "min": "1.10.9", "below": "1.10.10"}, {"name": "Spell Power", "min": "1.6.2"}, {"name": "Java", "min": "25"}]
+      }}
+    },
+    "constraints": {"26.2": {
+      "fabric": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": "*", "spell_engine": "=1.10.9", "spell_power": ">=1.6.2"},
+      "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)", "spell_engine": "[1.10.9,1.10.10)", "spell_power": "[1.6.2,)"}
+    }}
+  },
+  "travel": {
+    "id": 1507838989,
+    "slug": "travel",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "travel"
+  },
+  "treasure": {
+    "id": 1514719473,
+    "slug": "treasure",
+    "lines": ["26.2"],
+    "channels": ["beta"],
+    "modId": "scryhat_treasure"
+  },
+  "vitals": {
+    "id": 1510466974,
+    "slug": "vitals",
+    "lines": ["26.1", "26.2", "26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "vitals",
+    "bundle": true
+  }
+}
