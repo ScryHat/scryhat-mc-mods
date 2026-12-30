@@ -181,22 +181,24 @@ function renderMods() {
   renderSelection();
 }
 
-// Mods that the given ones suggest but don't need, where they exist for the picked loader and Minecraft
-// version. Merged by name, with the names of the mods that suggest each.
-function optionalMods(mods) {
-  const optional = new Map();
-  for (const mod of state.type === "mods" ? mods : []) {
-    for (const { name, url, versions } of mod.optional) {
-      if (!versions[state.mc]?.includes(state.loader)) continue;
-      if (!optional.has(name)) optional.set(name, { url, suggestedBy: [] });
-      optional.get(name).suggestedBy.push(mod.name);
-    }
-  }
-  return optional;
+// Mods to suggest with the given ones, where they exist for the picked loader and Minecraft version: those the
+// given mods suggest, then the site-wide ones. Merged by name; suggestedBy is empty for a site-wide one that none
+// of the given mods suggests.
+function suggestedMods(mods) {
+  const suggested = new Map();
+  if (state.type !== "mods") return suggested;
+  const add = ({ name, url, versions }, by) => {
+    if (!versions[state.mc]?.includes(state.loader)) return;
+    if (!suggested.has(name)) suggested.set(name, { url, suggestedBy: [] });
+    if (by) suggested.get(name).suggestedBy.push(by);
+  };
+  for (const mod of mods) for (const other of mod.optional) add(other, mod.name);
+  for (const other of state.data.suggested) add(other);
+  return suggested;
 }
 
 // Requirements of the selected mods (or of every listed mod when none is selected), merged by name with the
-// highest minimum and lowest exclusive upper bound, plus the optional mods that the selected ones suggest.
+// highest minimum and lowest exclusive upper bound, plus the suggested mods.
 function renderNeeds() {
   const picked = selectedReleases();
   const releases = picked.length ? picked.map((x) => x.release) : state.projects.map((m) => releasesFor(m)[0]).filter(Boolean);
@@ -209,10 +211,10 @@ function renderNeeds() {
       needs.set(req.name, range);
     }
   }
-  const optional = optionalMods(picked.map((x) => x.mod));
-  $("optional").hidden = optional.size === 0;
-  $("optional-list").innerHTML = [...optional].map(([name, { url, suggestedBy }]) =>
-    `<li><a href="${esc(url)}" ${NEW_TAB}>${esc(name)}</a> (suggested by ${esc(suggestedBy.join(", "))})</li>`).join("");
+  const suggested = suggestedMods(picked.map((x) => x.mod));
+  $("suggested").hidden = suggested.size === 0;
+  $("suggested-list").innerHTML = [...suggested].map(([name, { url, suggestedBy }]) =>
+    `<li><a href="${esc(url)}" ${NEW_TAB}>${esc(name)}</a>${suggestedBy.length ? ` (suggested by ${esc(suggestedBy.join(", "))})` : ""}</li>`).join("");
   const hint = PACK_HINTS[state.type];
   $("needs").hidden = !hint && needs.size === 0;
   $("needs-heading").textContent = hint ? `Installing ${TYPES[state.type]}s` : picked.length ? "You'll also need" : "These mods need";
@@ -355,9 +357,10 @@ function installText(picked) {
   ];
   const needs = $("needs-list").innerText.trim();
   if (needs) lines.push("", "You also need:", ...needs.split("\n").map((l) => `  ${l}`));
-  const optional = [...optionalMods(picked.map((x) => x.mod))];
-  if (optional.length) {
-    lines.push("", "Optional:", ...optional.map(([name, { url, suggestedBy }]) => `  ${name} (suggested by ${suggestedBy.join(", ")}): ${url}`));
+  const suggested = [...suggestedMods(picked.map((x) => x.mod))];
+  if (suggested.length) {
+    lines.push("", "Suggested:", ...suggested.map(([name, { url, suggestedBy }]) =>
+      `  ${name}${suggestedBy.length ? ` (suggested by ${suggestedBy.join(", ")})` : ""}: ${url}`));
   }
   lines.push("", `Full installation guide: ${state.guide}`, "");
   return lines.join("\r\n");
