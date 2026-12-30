@@ -1,0 +1,44 @@
+{
+  "commit": "448d16d6db7205278b0b8c901cc2e9b1cab31bd5",
+  "metadata": {
+    "changelog": "Adds animated reward chests with personal or shared claims and optional Lockbox integration. Break-on-failure chests warn before picking and drop datapack-configurable salvage only on a final jam. Ordinary chests and vanilla loot tables are unchanged.",
+    "description": "Add opt-in treasure pools with player-specific Luck and Magic Find bonuses.",
+    "id": "treasure",
+    "minecraft": "26.2",
+    "name": "Treasure",
+    "requirements": {
+      "fabric": [
+        {
+          "min": "0.20.1",
+          "name": "Fabric Loader"
+        },
+        {
+          "min": "0.156.0",
+          "name": "Fabric API"
+        },
+        {
+          "min": "25",
+          "name": "Java"
+        }
+      ],
+      "neoforge": [
+        {
+          "min": "26.2.0.95",
+          "name": "NeoForge"
+        },
+        {
+          "min": "25",
+          "name": "Java"
+        }
+      ]
+    },
+    "side": "both",
+    "version": "0.1.0-beta.2"
+  },
+  "repository": "ScryHat/treasure",
+  "run": 52596464891,
+  "sha256": {
+    "treasure_26.2_fabric_0.1.0-beta.2.jar": "fffabe81832c3ccbbf21084e8f28d015eca1489858f094a178cb4737fe91bb8b",
+    "treasure_26.2_neoforge_0.1.0-beta.2.jar": "2cdfd2af6a93ce70bf1c76782ef5d5922180353a607ecc17f88a7f1a9a73deeb"
+  }
+}
