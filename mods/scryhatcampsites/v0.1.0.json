@@ -1,0 +1,24 @@
+{
+  "commit": "32a20bc00f3e6c317fd90f7f8acf6cb8525940fb",
+  "lines": [
+    "26.3",
+    "26.4"
+  ],
+  "modId": "scryhatcampsites",
+  "release": {
+    "changelog": "First release, for Minecraft 26.3 and 26.4 on Fabric and NeoForge. Light the campfire of an abandoned camp and monsters stop spawning within 32 blocks of it. Use wool or logs on the tent to fix it for 8 wool and 4 logs, then use the lit campfire at night to sleep until morning, when the fire goes out. Hints above the hotbar say what you can do at the tent and the campfire. Operators can change the distance, the cost and the rules with /campsites.",
+    "channel": "stable",
+    "version": "0.1.0"
+  },
+  "repository": "ScryHat/campsites",
+  "repositoryId": 1520056020,
+  "run": 53102025745,
+  "schema": 1,
+  "sha256": {
+    "scryhatcampsites_26.3_fabric_0.1.0.jar": "e034e8d2e1480b645928c60c4d738f38016bd2b0ad94f4de30b4f721c54780e0",
+    "scryhatcampsites_26.3_neoforge_0.1.0.jar": "e35b2a71b11b763982521d9b8970db9e138a52b31be17ab528d04204d327521c",
+    "scryhatcampsites_26.4_fabric_0.1.0.jar": "44509f575837650f7375a3371d20911e6bfc62b23771e33447745419453097b0",
+    "scryhatcampsites_26.4_neoforge_0.1.0.jar": "453dbe8c29b66cc49162e01dde1b426543fd2e7aa5b3ad9d867d44dc0ac0e0dc"
+  },
+  "slug": "scryhatcampsites"
+}
