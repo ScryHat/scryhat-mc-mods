@@ -1,0 +1,30 @@
+{
+  "commit": "ec1d4b108ccbb4ded057e3f0798a75c0c4d19ef8",
+  "lines": [
+    "26.1",
+    "26.2",
+    "26.3",
+    "26.4"
+  ],
+  "modId": "scryhatfathoms",
+  "release": {
+    "changelog": "First release, for Minecraft 26.1, 26.2, 26.3 and 26.4 on Fabric and NeoForge. Fathoms adds an ocean dimension about 1,000 blocks deep. Repair the broken portal in an ocean ruin to get there. Pressure and cold get worse the deeper you go, so craft diving gear: four swimming sets (Kelp, Sharkskin, Deepglow and Abyssal) and four heavy metal diving suits (copper, iron, diamond and netherite), plus two lanterns. Warm currents carry you down and back up. Sharks, Snatchers, Anglerfish, Giant Eels and the Leviathan live there. Operators can change the numbers with /fathoms.",
+    "channel": "stable",
+    "version": "0.11.0"
+  },
+  "repository": "ScryHat/fathoms",
+  "repositoryId": 1520252231,
+  "run": 53110655863,
+  "schema": 1,
+  "sha256": {
+    "scryhatfathoms_26.1_fabric_0.11.0.jar": "103d1d76eed09c34250c41410abb890d83a81060e9cb9fd71bc3c137a83627d4",
+    "scryhatfathoms_26.1_neoforge_0.11.0.jar": "4e8185e5858302c55801bdb7ae9e1dc2eb6ed5d9891effb12615583e0ffe490d",
+    "scryhatfathoms_26.2_fabric_0.11.0.jar": "c257097bd21d227f919988eb6dbde8c5c568a9c05fce5ce0983b930a0aac1a83",
+    "scryhatfathoms_26.2_neoforge_0.11.0.jar": "1a8641c329ccbf8f77e30ce86395e0f0f201b7b9c6070c4c1714f55dd3e62be9",
+    "scryhatfathoms_26.3_fabric_0.11.0.jar": "a8885f1579b3d75eaa9c8cb8af97fa6bad08db512d821eaa9c4cf43979142fec",
+    "scryhatfathoms_26.3_neoforge_0.11.0.jar": "7bc93a0eac96fdae30431d6f70702c193eaa3953ab61695489379a5c424eae01",
+    "scryhatfathoms_26.4_fabric_0.11.0.jar": "5343b5d6d05c00f399050b3e4a13aa9cb6f2e0d8db0a2069baeee3ebd558be12",
+    "scryhatfathoms_26.4_neoforge_0.11.0.jar": "6bae1f8f5822537c41defb1792b6e0952a072c46ef7467c92b5af733c47d5381"
+  },
+  "slug": "scryhatfathoms"
+}
