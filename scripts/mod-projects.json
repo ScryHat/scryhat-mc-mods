@@ -49,6 +49,30 @@
       "neoforge": {"minecraft": "[26.2]", "neoforge": "[26.2.0.95,26.3)"}
     }}
   },
+  "campsites": {
+    "id": 1520056020,
+    "slug": "scryhatcampsites",
+    "lines": ["26.3", "26.4"],
+    "channels": ["stable"],
+    "modId": "scryhatcampsites",
+    "metadata": {
+      "name": "Campsites",
+      "description": "Light the campfire of an abandoned camp to keep monsters from spawning around it, and fix its tent to sleep there until morning.",
+      "side": "server",
+      "source": "https://github.com/ScryHat/campsites",
+      "requirements": {
+        "26.3": {
+          "fabric": [{"name": "Fabric Loader", "min": "0.20.0"}, {"name": "Fabric API", "min": "0.161.0+26.3"}, {"name": "Java", "min": "25"}],
+          "neoforge": [{"name": "NeoForge", "min": "26.3.0.76"}, {"name": "Java", "min": "25"}]
+        },
+        "26.4": {
+          "fabric": [{"name": "Fabric Loader", "min": "0.20.1"}, {"name": "Fabric API", "min": "0.169.4+26.4"}, {"name": "Java", "min": "25"}],
+          "neoforge": [{"name": "NeoForge", "min": "26.4.0.34-beta"}, {"name": "Java", "min": "25"}]
+        }
+      },
+      "worksOn": {"26.4": ["26.4.1"]}
+    }
+  },
   "damage-types": {
     "id": 1514502368,
     "slug": "damagetypes",
