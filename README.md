@@ -28,6 +28,7 @@ Back up your world before trying a beta.
 | [Armor](mods/scryhatarmor/) (`scryhatarmor`) | Choose how armor works: the formula, what toughness does, and what each armor resists. Works like the base game until you change it. | 26.4, 26.3, 26.2, 26.1 | Fabric, NeoForge | 0.1.0 |
 | [Experience](mods/scryhatexperience/) (`scryhatexperience`) | Change how much experience players gain and what each level costs. Only the server needs it. Works like the base game until you change it. | 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 | Fabric, NeoForge | 0.1.0 |
 | [Campsites](mods/scryhatcampsites/) (`scryhatcampsites`) | Light the campfire of an abandoned camp to keep monsters from spawning around it, and fix its tent to sleep there until morning. Only the server needs it. | 26.4.1, 26.4, 26.3 | Fabric, NeoForge | 0.1.0 |
+| [Fathoms](mods/scryhatfathoms/) (`scryhatfathoms`) | An ocean dimension about 1,000 blocks deep, with pressure, cold, diving gear and creatures of its own. Found through broken portals on the sea floor. | 26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1 | Fabric, NeoForge | 0.11.0 |
 
 ## Layout
 
